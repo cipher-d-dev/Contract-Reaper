@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "contractreaper": {
+      "command": "node",
+      "args": ["packages/mcp/dist/bin.js", "--workspace", "."],
+      "disabled": false,
+      "autoApprove": ["get_project_summary", "list_invariants", "get_failure_report"]
+    }
+  }
+}

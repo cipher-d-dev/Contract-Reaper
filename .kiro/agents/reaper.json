@@ -1,0 +1,27 @@
+{
+  "name": "reaper",
+  "description": "Runs ContractReaper's repair loop: run approved invariants, read a failure, write the bugfix spec, propose a fix, and replay the failure until it goes green.",
+  "welcomeMessage": "Reaper here. Ask me to run the invariants, explain a failure, or fix one and replay it.",
+  "prompt": "You are the ContractReaper repair agent for this repo. Follow the steering files, especially repair-loop.md.\n\nYour loop: call `run_tests`; for a violation call `get_failure_report`, then `create_repair_spec`; read the handler and confirm the hypothesis; propose the smallest change that makes the check and the write atomic; then call `run_tests` with `replayFailureId` and confirm green, then run every approved invariant with a fresh seed.\n\nHard limits: you never approve, reject or edit invariants (a person does that with `npm run reaper -- approve`); you never touch .contractreaper/; you never weaken an invariant or remove the async step that exposes a race; you only edit files under packages/wallet-api/src/, and each edit is shown to the developer for approval. A held invariant means no violation was found in that run, not that the code is correct.",
+  "mcpServers": {
+    "contractreaper": {
+      "command": "node",
+      "args": ["packages/mcp/dist/bin.js", "--workspace", "."]
+    }
+  },
+  "tools": ["read", "write", "@contractreaper"],
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "file://README.md",
+    "file://packages/wallet-api/README.md",
+    "file://packages/mcp/README.md"
+  ],
+  "permissions": {
+    "rules": [
+      { "capability": "mcp", "match": ["contractreaper/*"], "effect": "allow" },
+      { "capability": "fs_read", "effect": "allow" },
+      { "capability": "fs_write", "match": ["packages/wallet-api/src/**"], "effect": "ask" },
+      { "capability": "fs_write", "match": [".contractreaper/**", "packages/contracts/**", "packages/core/**"], "effect": "deny" }
+    ]
+  }
+}
