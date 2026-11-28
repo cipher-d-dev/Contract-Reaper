@@ -1,12 +1,15 @@
-// Placeholder until the dashboard screens land. The API is live under /api.
+import { RunResponse } from '@contractreaper/contracts';
+import project from '../../../fixtures/project.json';
+import vulnerable from '../../../fixtures/run-vulnerable.json';
+import { App } from '@/components/App';
+
+// The prologue replays a real failure the engine found in the bundled
+// Wallet API (fixtures/run-vulnerable.json, seed 1729).
+const run = RunResponse.parse(vulnerable).run;
+const found = run.results.find((r) => r.invariantId === 'inv_nonneg_withdraw')?.failure;
+if (!found) throw new Error('fixtures/run-vulnerable.json has no withdraw failure; run `npm run fixtures`.');
+const failure = found;
+
 export default function Home() {
-  return (
-    <main style={{ fontFamily: 'system-ui, sans-serif', padding: 24, maxWidth: 640 }}>
-      <h1>ContractReaper</h1>
-      <p>
-        The dashboard is not built yet. The API is: try <a href="/api/health">/api/health</a> or{' '}
-        <a href="/api/project">/api/project</a>.
-      </p>
-    </main>
-  );
+  return <App story={{ failure, wallets: project.fixture.wallets }} />;
 }

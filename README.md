@@ -20,7 +20,7 @@ Early. This is what exists today:
 | `packages/mcp`: MCP server for Kiro | Done, 5 tools, tested over MCP |
 | `packages/cli`: the `reaper` command | Done, tested |
 | `apps/web`: dashboard API routes (sandbox and local mode) | Done, tested |
-| `apps/web`: dashboard screens | Not started |
+| `apps/web`: dashboard screens | Done: a scroll-told page that runs the whole loop against the API |
 
 ## Quick start
 

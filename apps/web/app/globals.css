@@ -1,0 +1,1186 @@
+/*
+ * ContractReaper. Zero naira is the ground line: the prologue happens in
+ * the dusk sky above it, and the tool lives below, in the soil, where
+ * broken terms are buried.
+ */
+:root {
+  --sky: #1e2a42;
+  --sky-ink: #cdd5e4;
+  --sky-dim: #8f9cb6;
+  --soil: #2b201b;
+  --soil-2: #382a23;
+  --soil-line: #5c483d;
+  --paper: #e6e9e1;
+  --paper-2: #cfd5c9;
+  --ink: #1c2230;
+  --ink-dim: #4b5466;
+  --stamp: #b83a2e;
+  --stamp-soft: #e07a6f;
+  --moss: #8fae7e;
+  --moss-deep: #4d6b3f;
+  --lantern: #f0c35a;
+  --stone: #a3a8af;
+  --stone-ink: #353a42;
+
+  --font-text: 'Literata', Georgia, serif;
+  --font-code: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* A 1.25 scale on a 17px reading size. */
+  --t-1: 0.875rem;
+  --t0: 1.0625rem;
+  --t1: 1.3125rem;
+  --t2: 1.625rem;
+  --t3: 2.0625rem;
+  --t4: 2.625rem;
+  --t5: clamp(2.6rem, 5.6vw, 4.6rem);
+
+  --measure: 36rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--soil);
+  color: var(--paper);
+  font-family: var(--font-text);
+  font-size: var(--t0);
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+code,
+pre {
+  font-family: var(--font-code);
+  font-size: 0.86em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lantern);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------ controls */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.62em 1.15em;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  font-size: var(--t0);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.button--lantern {
+  background: var(--lantern);
+  border-color: var(--lantern);
+  color: var(--ink);
+}
+
+.button--lantern:hover:not(:disabled) {
+  background: #f5d07a;
+}
+
+.button--ink {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.button--ink:hover:not(:disabled) {
+  background: #2c3446;
+}
+
+.sheet .button--ink,
+.autopsy .button--ink {
+  color: var(--paper);
+}
+
+.autopsy .button--ink {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+
+.autopsy .button--ink:hover:not(:disabled) {
+  background: #f2f4ef;
+}
+
+.button--stamp {
+  color: var(--stamp);
+  font-weight: 600;
+}
+
+.button--moss {
+  color: var(--moss);
+}
+
+.link {
+  padding: 0.3em 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--t-1);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.link:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1rem;
+}
+
+.row__note {
+  color: var(--paper-2);
+  font-size: var(--t-1);
+}
+
+.pending {
+  color: var(--paper-2);
+  font-style: italic;
+}
+
+.problem {
+  color: var(--stamp-soft);
+}
+
+.problem .button {
+  margin-top: 0.75rem;
+}
+
+.waking {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  margin: 0;
+  padding: 0.6rem var(--gutter);
+  background: var(--lantern);
+  color: var(--ink);
+  font-size: var(--t-1);
+}
+
+/* ------------------------------------------------------------ the scene */
+
+.scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.scene__soil {
+  fill: var(--soil);
+}
+
+.scene__grain {
+  fill: var(--soil-line);
+  opacity: 0.55;
+}
+
+.scene__ground {
+  stroke: var(--paper);
+  stroke-width: 2.5;
+}
+
+.scene__axis {
+  fill: var(--sky-dim);
+  font-family: var(--font-text);
+  font-size: 15px;
+}
+
+.scene__col {
+  fill: var(--paper);
+  transition:
+    y 0.6s cubic-bezier(0.3, 0.7, 0.2, 1),
+    height 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.scene__dig {
+  transition: height 0.7s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.scene__debt-fill {
+  fill: var(--stamp);
+}
+
+.scene__debt-line {
+  stroke: #8a2a21;
+  stroke-width: 4;
+}
+
+.scene__amount {
+  fill: var(--paper);
+  font-family: var(--font-text);
+  font-size: 30px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: y 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.scene__amount--debt {
+  fill: var(--stamp-soft);
+}
+
+.scene__wallet {
+  fill: var(--paper-2);
+  font-family: var(--font-text);
+  font-size: 15px;
+}
+
+.slip {
+  transition:
+    transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 0.5s;
+}
+
+.slip--done {
+  opacity: 0.4;
+}
+
+.slip__paper {
+  fill: var(--paper);
+}
+
+.slip__fold {
+  fill: none;
+  stroke: var(--paper-2);
+  stroke-width: 2;
+}
+
+.slip__actor {
+  fill: var(--ink);
+  font-family: var(--font-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.slip__text {
+  fill: var(--ink-dim);
+  font-family: var(--font-text);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.slip__mark {
+  fill: var(--stamp);
+  font-family: var(--font-text);
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* ------------------------------------------------------------ prologue */
+
+.prologue {
+  position: relative;
+  height: 460vh;
+  background: var(--sky);
+  color: var(--sky-ink);
+}
+
+.prologue--still {
+  height: auto;
+}
+
+.prologue__stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  height: 100vh;
+  height: 100svh;
+  padding: 0 var(--gutter);
+  overflow: hidden;
+}
+
+.prologue--still .prologue__stage {
+  position: relative;
+  height: auto;
+  min-height: 100svh;
+}
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1.1rem 0;
+}
+
+.masthead__name {
+  font-weight: 600;
+  font-size: var(--t0);
+  color: var(--paper);
+}
+
+.masthead__skip {
+  font-size: var(--t-1);
+  color: var(--sky-dim);
+}
+
+.prologue__words {
+  max-width: 40rem;
+  min-height: 13.5rem;
+  padding-top: clamp(0.5rem, 4vh, 3rem);
+}
+
+.prologue__title {
+  font-size: var(--t5);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--paper);
+  transition: font-size 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.prologue__title--small {
+  font-size: var(--t2);
+}
+
+.prologue__lede {
+  margin-top: 1rem;
+  font-size: var(--t1);
+  color: var(--sky-dim);
+}
+
+.prologue__beat {
+  max-width: var(--measure);
+  margin-top: 1rem;
+  font-size: var(--t1);
+  line-height: 1.5;
+  animation: beat-in 0.45s ease-out;
+}
+
+@keyframes beat-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.prologue__end .button {
+  margin-top: 1.25rem;
+}
+
+.prologue__scene {
+  position: relative;
+  min-height: 0;
+  margin: 0 calc(-1 * var(--gutter));
+}
+
+.prologue--still .prologue__scene {
+  height: 60vh;
+}
+
+.grave {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.grave .stone {
+  transform: translateY(70px);
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.grave--risen {
+  opacity: 1;
+}
+
+.grave--risen .stone {
+  transform: none;
+}
+
+.stone,
+.tomb {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 13.5rem;
+  padding: 2.6rem 1.25rem 1.25rem;
+  border-radius: 6.75rem 6.75rem 3px 3px;
+  background: var(--stone);
+  color: var(--stone-ink);
+  text-align: center;
+  box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--stone) 80%, #fff);
+}
+
+.stone--scene {
+  width: 236px;
+  height: 262px;
+  padding: 52px 20px 20px;
+  border-radius: 118px 118px 3px 3px;
+}
+
+.stone--scene .stone__title {
+  font-size: 15px;
+}
+
+.stone--scene .stone__epitaph {
+  font-size: 18px;
+}
+
+.stone__title,
+.tomb__title {
+  font-size: var(--t-1);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.stone__epitaph,
+.tomb__epitaph {
+  font-size: var(--t0);
+  font-style: italic;
+  line-height: 1.35;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.35);
+}
+
+.prologue__transcript {
+  max-width: var(--measure);
+  margin: 0;
+  padding: 2rem var(--gutter) 4rem calc(var(--gutter) + 1.25rem);
+  font-size: var(--t1);
+}
+
+.prologue__transcript li + li {
+  margin-top: 0.75rem;
+}
+
+/* ------------------------------------------------------------ chapters */
+
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+  gap: 2.5rem 4rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 6.5rem var(--gutter);
+}
+
+.chapter > *,
+.autopsy__race > *,
+.autopsy__next > * {
+  min-width: 0;
+}
+
+.chapter + .chapter {
+  border-top: 1px solid var(--soil-line);
+}
+
+.chapter--wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.chapter--wide > .chapter__text {
+  max-width: var(--measure);
+}
+
+.chapter__text h2 {
+  font-size: var(--t3);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.chapter__text p {
+  margin-top: 1rem;
+  max-width: var(--measure);
+}
+
+.chapter__aside {
+  color: var(--paper-2);
+  font-size: var(--t-1);
+}
+
+.chapter__count {
+  margin-bottom: 1.25rem;
+  font-size: var(--t1);
+}
+
+/* evidence */
+
+.excerpts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+}
+
+.excerpt {
+  margin: 0;
+  padding-left: 1.1rem;
+  border-left: 3px solid var(--lantern);
+}
+
+.excerpt__where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: var(--t-1);
+  color: var(--paper-2);
+}
+
+.excerpt__endpoint {
+  font-family: var(--font-code);
+  font-size: 0.86em;
+}
+
+.excerpt__code {
+  margin: 0.5rem 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  background: var(--soil-2);
+  color: var(--paper);
+  line-height: 1.55;
+  border-radius: 3px;
+}
+
+.excerpt__line {
+  display: block;
+  white-space: pre;
+}
+
+.excerpt__no {
+  display: inline-block;
+  width: 3ch;
+  margin-right: 1.25ch;
+  color: var(--soil-line);
+  text-align: right;
+  user-select: none;
+}
+
+.excerpt__note {
+  max-width: var(--measure);
+  font-size: var(--t-1);
+  color: var(--paper-2);
+}
+
+/* the sheet of terms */
+
+.sheet {
+  max-width: 46rem;
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 2px;
+  box-shadow: 0 22px 50px rgb(0 0 0 / 0.38);
+}
+
+.sheet__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.sheet__title {
+  font-size: var(--t2);
+  font-weight: 600;
+}
+
+.sheet__status {
+  color: var(--ink-dim);
+  font-size: var(--t-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet__head .button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.clauses {
+  margin: 0;
+  padding: 0 0 0 1.6rem;
+}
+
+.clause {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9.5rem;
+  gap: 1rem 1.5rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--paper-2);
+}
+
+.clause::marker {
+  font-weight: 600;
+  color: var(--ink-dim);
+}
+
+.clause:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.clause__title {
+  font-size: var(--t1);
+}
+
+.clause__rule {
+  margin-top: 0.35rem;
+}
+
+.clause__meta {
+  margin-top: 0.5rem;
+  color: var(--ink-dim);
+  font-size: var(--t-1);
+}
+
+.clause--rejected .clause__title,
+.clause--rejected .clause__rule {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  color: var(--ink-dim);
+}
+
+.clause__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.clause__rejected {
+  color: var(--ink-dim);
+  font-size: var(--t-1);
+  font-style: italic;
+}
+
+.stamp {
+  display: inline-block;
+  padding: 0.3rem 0.6rem;
+  border: 3px solid var(--stamp);
+  border-radius: 4px;
+  color: var(--stamp);
+  font-weight: 700;
+  font-size: var(--t0);
+  font-size: var(--t-1);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: rotate(-7deg);
+  transform-origin: left center;
+  opacity: 0.88;
+  mix-blend-mode: multiply;
+  animation: stamp-down 0.22s cubic-bezier(0.5, 0, 0.4, 1.4);
+}
+
+@keyframes stamp-down {
+  from {
+    opacity: 0;
+    transform: rotate(-7deg) scale(1.7);
+  }
+}
+
+.knob {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  font-size: var(--t-1);
+}
+
+.knob__step {
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1.5px solid var(--ink-dim);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.knob__step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.knob__value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* the trial */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.5rem 2.5rem;
+}
+
+.choice {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice legend {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.choice__option,
+.check {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.choice__option input,
+.check input {
+  margin-top: 0.35rem;
+  accent-color: var(--lantern);
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.choice__label {
+  display: block;
+}
+
+.choice__note {
+  display: block;
+  color: var(--paper-2);
+  font-size: var(--t-1);
+}
+
+.check {
+  max-width: 22rem;
+  padding-top: 2.1rem;
+}
+
+.controls__go {
+  padding-top: 2rem;
+}
+
+.controls__hint {
+  margin-top: 0.5rem;
+  color: var(--paper-2);
+  font-size: var(--t-1);
+}
+
+.yard {
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 2.5rem var(--gutter) 0;
+  background: var(--sky);
+  border-bottom: 3px solid var(--paper);
+  min-height: 16rem;
+}
+
+.yard--running {
+  background:
+    linear-gradient(90deg, transparent 0 40%, rgb(240 195 90 / 0.08) 50%, transparent 60% 100%) 0 0 / 300% 100% no-repeat,
+    var(--sky);
+  animation: lantern-pass 2.4s linear infinite;
+}
+
+@keyframes lantern-pass {
+  from {
+    background-position: 100% 0, 0 0;
+  }
+  to {
+    background-position: -50% 0, 0 0;
+  }
+}
+
+.yard__empty,
+.yard__summary {
+  max-width: var(--measure);
+  color: var(--sky-ink);
+}
+
+.yard__empty {
+  padding-bottom: 3rem;
+  font-style: italic;
+}
+
+.plots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 2rem 2.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plot {
+  display: flex;
+  align-items: flex-end;
+}
+
+.tomb {
+  min-height: 15.5rem;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.4s;
+}
+
+.tomb:hover {
+  transform: translateY(-4px);
+}
+
+.tomb--open {
+  outline: 3px solid var(--lantern);
+  outline-offset: 4px;
+}
+
+.tomb--raised {
+  background: #b7c9a8;
+  transform: translateY(-14px);
+}
+
+.tomb__foot {
+  margin-top: auto;
+  font-size: var(--t-1);
+}
+
+.stake {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  max-width: 12rem;
+  padding: 0.75rem 0 1.25rem 0.9rem;
+  border-left: 5px solid var(--moss);
+}
+
+.stake__title {
+  font-weight: 600;
+  font-size: var(--t-1);
+}
+
+.stake__note {
+  color: var(--moss);
+  font-size: var(--t-1);
+}
+
+.plot--error .stake {
+  border-left-color: var(--stamp-soft);
+}
+
+.plot--error .stake__note {
+  color: var(--stamp-soft);
+}
+
+/* the autopsy */
+
+.autopsy__epitaph {
+  font-size: var(--t2);
+  font-style: italic;
+  line-height: 1.3;
+  color: var(--paper);
+}
+
+.autopsy__race {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.autopsy__scene {
+  background: var(--sky);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.autopsy__scene .scene {
+  height: auto;
+  aspect-ratio: 1000 / 560;
+}
+
+.player {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+  padding: 1rem 1.25rem 1.25rem;
+  background: var(--soil-2);
+}
+
+.player__now {
+  flex-basis: 100%;
+  color: var(--paper-2);
+  font-size: var(--t-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.autopsy__facts h3,
+.autopsy__next h3 {
+  font-size: var(--t1);
+  margin-bottom: 0.6rem;
+}
+
+.autopsy__facts h3 + * {
+  margin-top: 0;
+}
+
+.autopsy__facts > * + h3 {
+  margin-top: 1.75rem;
+}
+
+.requests,
+.order {
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.requests li + li {
+  margin-top: 0.85rem;
+}
+
+.requests__who {
+  display: block;
+  font-weight: 600;
+}
+
+.requests__line {
+  display: block;
+  overflow-wrap: anywhere;
+  color: var(--paper);
+}
+
+.requests__line--reply {
+  color: var(--paper-2);
+}
+
+.order li + li {
+  margin-top: 0.25rem;
+}
+
+.outcome {
+  margin: 1.75rem 0 0;
+}
+
+.outcome dt {
+  font-weight: 600;
+}
+
+.outcome dd {
+  margin: 0.15rem 0 0.9rem;
+}
+
+.autopsy__next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 2.5rem 4rem;
+}
+
+.autopsy__next p {
+  max-width: var(--measure);
+}
+
+.autopsy__spec > .button {
+  margin-top: 1rem;
+}
+
+.verdict {
+  margin-top: 1rem;
+  padding-left: 0.9rem;
+  border-left: 5px solid currentColor;
+}
+
+.verdict--held {
+  color: var(--moss);
+}
+
+.verdict--broke {
+  color: var(--stamp-soft);
+}
+
+.spec {
+  max-height: 34rem;
+  margin-top: 1.25rem;
+  padding: 1.5rem clamp(1rem, 3vw, 2rem);
+  overflow: auto;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 2px;
+}
+
+.md > * + * {
+  margin-top: 0.75rem;
+}
+
+.md h3 {
+  font-size: var(--t2);
+}
+
+.md h4 {
+  margin-top: 1.6rem;
+  font-size: var(--t1);
+}
+
+.md h5 {
+  margin-top: 1.1rem;
+  font-size: var(--t0);
+}
+
+.md ul,
+.md ol {
+  padding-left: 1.3rem;
+}
+
+.md li + li {
+  margin-top: 0.3rem;
+}
+
+.md pre {
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  background: #dde2d6;
+  border-radius: 2px;
+}
+
+.md code {
+  overflow-wrap: anywhere;
+}
+
+.md input {
+  accent-color: var(--ink);
+}
+
+/* ------------------------------------------------------------ epilogue */
+
+.epilogue {
+  padding: 6.5rem var(--gutter) 5rem;
+  background: var(--soil-2);
+}
+
+.epilogue__text {
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+.epilogue__text > * {
+  max-width: var(--measure);
+}
+
+.epilogue h2 {
+  font-size: var(--t3);
+  font-weight: 500;
+}
+
+.epilogue p {
+  margin-top: 1rem;
+}
+
+.commands {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  background: var(--soil);
+  border-radius: 3px;
+  line-height: 1.7;
+}
+
+/* ------------------------------------------------------------ narrow screens */
+
+@media (max-width: 860px) {
+  .chapter,
+  .autopsy__race,
+  .autopsy__next {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chapter {
+    padding-block: 4.5rem;
+  }
+
+  .clause {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .clause__actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .prologue__words {
+    min-height: 16rem;
+  }
+
+  .check,
+  .controls__go {
+    padding-top: 0;
+  }
+}

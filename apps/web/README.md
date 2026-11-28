@@ -1,6 +1,18 @@
 # apps/web
 
-The Next.js dashboard and its `/api/*` routes. **The API routes are done. The screens are not built yet:** `app/page.tsx` is a placeholder.
+The Next.js dashboard and its `/api/*` routes.
+
+## The page
+
+One page that tells the story as you scroll, then lets you do it yourself. Zero naira is the ground line: a balance stands on it, an overdraft digs into the soil, and broken terms are buried there.
+
+1. **Prologue:** a real failure from the engine (`fixtures/run-vulnerable.json`, seed 1729), replayed one step per scroll position. Two withdrawal slips pass the same balance check, the wallet sinks to −₦5,000.00, and a tombstone rises.
+2. **The contract:** the OpenAPI file is read when the section scrolls into view, and each piece of evidence is shown at its real line.
+3. **The terms:** candidates on one sheet. Approving one stamps it; only stamped terms run.
+4. **The trial:** run against the buggy or fixed Wallet API. Broken terms become tombstones with their epitaphs; held ones stay standing.
+5. **The autopsy:** the requests, the order the slow steps finished in, the balance replayed step by step, a replay on the fixed API, and the bugfix spec to download.
+
+Type is Literata throughout, with IBM Plex Mono only for real code. Both include the ₦ glyph. Motion follows scrolling or a click and is switched off for people who prefer reduced motion; the prologue then shows its steps as a list.
 
 ## Run it
 
