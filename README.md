@@ -13,9 +13,10 @@ Early. This is what exists today:
 | Part | State |
 |---|---|
 | `packages/contracts`: shared types and Zod schemas, including the invariant DSL | Done, tested |
-| `fixtures/`: sample API responses so the dashboard can be built before the engine | Done, validated against the schemas |
+| `fixtures/`: API responses so the dashboard can be built before the API routes exist | Done; runs and reports are real engine output |
 | `packages/wallet-api`: sample Wallet API with 3 planted bugs, vulnerable and patched | Done, each bug reproduced by tests |
-| `packages/core`: analyse, propose, run, report, repair | Not started |
+| `packages/core`: run, shrink, replay, report, repair | Done, tested against the Wallet API |
+| `packages/core`: analyse and propose (evidence extraction) | Not started |
 | `packages/mcp`: MCP server for Kiro | Not started |
 | `packages/cli`: the `reaper` command | Not started |
 | `apps/web`: Next.js dashboard | Not started |

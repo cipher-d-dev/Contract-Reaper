@@ -1,6 +1,6 @@
 # Fixtures
 
-Sample responses for every dashboard route, so the UI can be built before the engine exists. Each file is a body type from `@contractreaper/contracts`.
+Responses for every dashboard route, so the UI can be built before the engine exists. Each file is a body type from `@contractreaper/contracts`.
 
 | File | Route | Shows |
 |---|---|---|
@@ -28,4 +28,6 @@ npm run fixtures
 
 `npm test` checks every file against its schema, checks that the files agree with each other, and fails if the JSON is out of date.
 
-The evidence in `analyse.json` is located in the real Wallet API files when the fixtures are built, and `npm test` fails if a file, line or snippet stops matching. Runs, failures and reports are hand-written sample output until the engine produces the real thing. Each failure shown matches what the planted-bug tests in `packages/wallet-api` actually reproduce.
+`project.json` and `analyse.json` are hand-written, because the analyser isn't built yet. Every evidence file, line and snippet is still located in the real Wallet API files when the fixtures are built, and `npm test` fails if one stops matching.
+
+The runs, the replay, the report and the repair spec are **real engine output**: the five candidates approved and run against the bundled Wallet API with seed 1729. If the engine's behaviour changes, `npm test` fails until you run `npm run fixtures` again.

@@ -10,33 +10,15 @@
       {
         "invariantId": "inv_nonneg_withdraw",
         "status": "violated",
-        "runsTried": 38,
+        "runsTried": 2,
         "failure": {
-          "id": "fail_nonneg_withdraw",
+          "id": "fail_nonneg_withdraw_1729",
           "invariantId": "inv_nonneg_withdraw",
           "seed": 1729,
-          "path": "37:0:0:1",
+          "path": "1:0:0:0",
           "steps": [
             {
               "actor": "A",
-              "request": {
-                "method": "POST",
-                "path": "/wallets/w1/withdraw",
-                "body": {
-                  "amount": 500000
-                }
-              },
-              "response": {
-                "status": 200,
-                "body": {
-                  "walletId": "w1",
-                  "balance": 0,
-                  "transactionId": "tx_0001"
-                }
-              }
-            },
-            {
-              "actor": "B",
               "request": {
                 "method": "POST",
                 "path": "/wallets/w1/withdraw",
@@ -52,73 +34,92 @@
                   "transactionId": "tx_0002"
                 }
               }
+            },
+            {
+              "actor": "B",
+              "request": {
+                "method": "POST",
+                "path": "/wallets/w1/withdraw",
+                "body": {
+                  "amount": 500000
+                }
+              },
+              "response": {
+                "status": 200,
+                "body": {
+                  "walletId": "w1",
+                  "balance": 0,
+                  "transactionId": "tx_0001"
+                }
+              }
             }
           ],
           "schedule": [
-            "fraudCheck(A)",
-            "fraudCheck(B)"
+            "fraudCheck(B)",
+            "fraudCheck(A)"
           ],
           "timeline": [
             {
               "t": 0,
               "walletId": "w1",
               "balance": 500000,
-              "label": "A reads balance, check passes"
+              "label": "A reads w1"
             },
             {
               "t": 1,
               "walletId": "w1",
               "balance": 500000,
-              "label": "B reads balance, check passes"
+              "label": "B reads w1"
             },
             {
               "t": 2,
               "walletId": "w1",
               "balance": 0,
-              "label": "A fraudCheck resolves, A debits ₦5,000.00"
+              "label": "B writes w1"
             },
             {
               "t": 3,
               "walletId": "w1",
               "balance": -500000,
-              "label": "B fraudCheck resolves, B debits ₦5,000.00"
+              "label": "A writes w1"
             }
           ],
-          "expected": "w1 balance stays at or above ₦0.00; the second withdrawal is refused with 409.",
-          "actual": "Both withdrawals returned 200 and w1 balance is −₦5,000.00."
+          "expected": "Every wallet stays at or above ₦0.00; a request the wallet can no longer afford is refused.",
+          "actual": "w1 ended at −₦5,000.00 after 2 concurrent requests (statuses 200, 200).",
+          "epitaph": "2 requests, one balance check, ₦5,000.00 from nowhere."
         },
         "burst": {
           "bursts": 50,
-          "hits": 47
+          "hits": 50
         }
       },
       {
         "invariantId": "inv_idem_deposit",
         "status": "violated",
-        "runsTried": 13,
+        "runsTried": 1,
         "failure": {
-          "id": "fail_idem_deposit",
+          "id": "fail_idem_deposit_1729",
           "invariantId": "inv_idem_deposit",
           "seed": 1729,
-          "path": "12:1:0",
+          "path": "0:0:0",
           "steps": [
             {
               "actor": "A",
               "request": {
                 "method": "POST",
-                "path": "/wallets/w2/deposit",
+                "path": "/wallets/w1/deposit",
                 "headers": {
-                  "Idempotency-Key": "dep-7f3a"
+                  "Idempotency-Key": "key-0"
                 },
                 "body": {
-                  "amount": 100000
+                  "amount": 500000
                 }
               },
               "response": {
                 "status": 201,
                 "body": {
-                  "walletId": "w2",
-                  "balance": 300000,
+                  "walletId": "w1",
+                  "balance": 1000000,
                   "transactionId": "tx_0001"
                 }
               }
@@ -127,19 +128,19 @@
               "actor": "B",
               "request": {
                 "method": "POST",
-                "path": "/wallets/w2/deposit",
+                "path": "/wallets/w1/deposit",
                 "headers": {
-                  "Idempotency-Key": "dep-7f3a"
+                  "Idempotency-Key": "key-0"
                 },
                 "body": {
-                  "amount": 100000
+                  "amount": 500000
                 }
               },
               "response": {
                 "status": 201,
                 "body": {
-                  "walletId": "w2",
-                  "balance": 400000,
+                  "walletId": "w1",
+                  "balance": 1500000,
                   "transactionId": "tx_0002"
                 }
               }
@@ -152,46 +153,47 @@
           "timeline": [
             {
               "t": 0,
-              "walletId": "w2",
-              "balance": 200000,
-              "label": "A looks up key dep-7f3a, not seen yet"
+              "walletId": "w1",
+              "balance": 500000,
+              "label": "A reads w1"
             },
             {
               "t": 1,
-              "walletId": "w2",
-              "balance": 200000,
-              "label": "B looks up key dep-7f3a, not seen yet"
+              "walletId": "w1",
+              "balance": 500000,
+              "label": "B reads w1"
             },
             {
               "t": 2,
-              "walletId": "w2",
-              "balance": 300000,
-              "label": "A credits ₦1,000.00, then saves the key"
+              "walletId": "w1",
+              "balance": 1000000,
+              "label": "A writes w1"
             },
             {
               "t": 3,
-              "walletId": "w2",
-              "balance": 400000,
-              "label": "B credits ₦1,000.00 again"
+              "walletId": "w1",
+              "balance": 1500000,
+              "label": "B writes w1"
             }
           ],
-          "expected": "w2 is credited ₦1,000.00 once and the repeat returns the first response (tx_0001).",
-          "actual": "w2 was credited twice (₦2,000.00) and the repeat returned a new transaction, tx_0002."
+          "expected": "Sending it 2 times with one Idempotency-Key has the same effect as sending it once (w1 ₦5,000.00 → ₦10,000.00) and every repeat gets the first response (201).",
+          "actual": "w1 ₦5,000.00 → ₦15,000.00; statuses 201, 201; 2 different transactions (tx_0001, tx_0002).",
+          "epitaph": "Asked once, applied 2 times."
         },
         "burst": {
           "bursts": 50,
-          "hits": 31
+          "hits": 50
         }
       },
       {
         "invariantId": "inv_conservation_transfer",
         "status": "violated",
-        "runsTried": 6,
+        "runsTried": 1,
         "failure": {
-          "id": "fail_conservation_transfer",
+          "id": "fail_conservation_transfer_1729",
           "invariantId": "inv_conservation_transfer",
           "seed": 1729,
-          "path": "5:0",
+          "path": "0:0:0",
           "steps": [
             {
               "actor": "A",
@@ -201,7 +203,7 @@
                 "body": {
                   "fromWalletId": "w1",
                   "toWalletId": "w2",
-                  "amount": 100000
+                  "amount": 500000
                 }
               },
               "response": {
@@ -209,23 +211,8 @@
                 "body": {
                   "error": {
                     "code": "internal",
-                    "message": "audit log unavailable"
+                    "message": "auditLog unavailable (fault injected by ContractReaper)"
                   }
-                }
-              }
-            },
-            {
-              "actor": "B",
-              "request": {
-                "method": "GET",
-                "path": "/wallets/w2"
-              },
-              "response": {
-                "status": 200,
-                "body": {
-                  "id": "w2",
-                  "owner": "Tunde (synthetic)",
-                  "balance": 200000
                 }
               }
             }
@@ -238,23 +225,18 @@
               "t": 0,
               "walletId": "w1",
               "balance": 500000,
-              "label": "Before: total across wallets is ₦7,000.00"
+              "label": "A reads w1"
             },
             {
               "t": 1,
               "walletId": "w1",
-              "balance": 400000,
-              "label": "A debits w1 ₦1,000.00"
-            },
-            {
-              "t": 2,
-              "walletId": "w2",
-              "balance": 200000,
-              "label": "auditLog throws, w2 is never credited"
+              "balance": 0,
+              "label": "A writes w1"
             }
           ],
-          "expected": "Total across wallets stays ₦7,000.00; a failed transfer changes no balance.",
-          "actual": "Total is ₦6,000.00: w1 lost ₦1,000.00 and w2 never received it."
+          "expected": "The total across all wallets stays ₦7,000.00, even when a transfer fails halfway.",
+          "actual": "The total is ₦2,000.00 (w1 ₦5,000.00 → ₦0.00; statuses 500).",
+          "epitaph": "₦5,000.00 left one wallet and never arrived at the other."
         }
       },
       {
@@ -286,20 +268,20 @@
     "tombstones": [
       {
         "invariantId": "inv_nonneg_withdraw",
-        "epitaph": "Two withdrawals, one check, ₦5,000.00 from nowhere.",
-        "failureId": "fail_nonneg_withdraw"
+        "epitaph": "2 requests, one balance check, ₦5,000.00 from nowhere.",
+        "failureId": "fail_nonneg_withdraw_1729"
       },
       {
         "invariantId": "inv_idem_deposit",
-        "epitaph": "Asked once, paid twice.",
-        "failureId": "fail_idem_deposit"
+        "epitaph": "Asked once, applied 2 times.",
+        "failureId": "fail_idem_deposit_1729"
       },
       {
         "invariantId": "inv_conservation_transfer",
-        "epitaph": "₦1,000.00 left one wallet and never arrived at the other.",
-        "failureId": "fail_conservation_transfer"
+        "epitaph": "₦5,000.00 left one wallet and never arrived at the other.",
+        "failureId": "fail_conservation_transfer_1729"
       }
     ],
-    "markdown": "# Reaper Report: run_fx_vulnerable\n\n- Target: `sandbox:vulnerable`\n- Mode: both\n- Seed: 1729\n- Runs per invariant: 100\n- Started: 2026-11-28T12:00:00.000Z\n\n**3 violated, 2 held.**\n\nA held invariant means no violation was found in this run. It does not prove the API is correct.\n\n## ✝ Balance never goes below zero\n\n> Two withdrawals, one check, ₦5,000.00 from nowhere.\n\n- Invariant: `inv_nonneg_withdraw` (non_negative_balance) on `POST /wallets/{id}/withdraw`\n- Found after 38 of 100 runs\n- Real HTTP burst: 47 of 50 bursts broke it\n- Replay: seed 1729, path `37:0:0:1` (failure `fail_nonneg_withdraw`)\n\n**Minimal reproduction**\n\n1. **A** `POST /wallets/w1/withdraw` `{\"amount\":500000}` → 200 `{\"walletId\":\"w1\",\"balance\":0,\"transactionId\":\"tx_0001\"}`\n2. **B** `POST /wallets/w1/withdraw` `{\"amount\":500000}` → 200 `{\"walletId\":\"w1\",\"balance\":-500000,\"transactionId\":\"tx_0002\"}`\n\nAsync steps resolved in this order: fraudCheck(A) → fraudCheck(B)\n\n- Expected: w1 balance stays at or above ₦0.00; the second withdrawal is refused with 409.\n- Actual: Both withdrawals returned 200 and w1 balance is −₦5,000.00.\n\n## ✝ A retried deposit credits once\n\n> Asked once, paid twice.\n\n- Invariant: `inv_idem_deposit` (idempotency) on `POST /wallets/{id}/deposit`\n- Found after 13 of 100 runs\n- Real HTTP burst: 31 of 50 bursts broke it\n- Replay: seed 1729, path `12:1:0` (failure `fail_idem_deposit`)\n\n**Minimal reproduction**\n\n1. **A** `POST /wallets/w2/deposit` Idempotency-Key: dep-7f3a `{\"amount\":100000}` → 201 `{\"walletId\":\"w2\",\"balance\":300000,\"transactionId\":\"tx_0001\"}`\n2. **B** `POST /wallets/w2/deposit` Idempotency-Key: dep-7f3a `{\"amount\":100000}` → 201 `{\"walletId\":\"w2\",\"balance\":400000,\"transactionId\":\"tx_0002\"}`\n\nAsync steps resolved in this order: auditLog(A) → auditLog(B)\n\n- Expected: w2 is credited ₦1,000.00 once and the repeat returns the first response (tx_0001).\n- Actual: w2 was credited twice (₦2,000.00) and the repeat returned a new transaction, tx_0002.\n\n## ✝ Transfers never create or destroy money\n\n> ₦1,000.00 left one wallet and never arrived at the other.\n\n- Invariant: `inv_conservation_transfer` (transfer_conservation) on `POST /transfers`\n- Found after 6 of 100 runs\n- Replay: seed 1729, path `5:0` (failure `fail_conservation_transfer`)\n\n**Minimal reproduction**\n\n1. **A** `POST /transfers` `{\"fromWalletId\":\"w1\",\"toWalletId\":\"w2\",\"amount\":100000}` → 500 `{\"error\":{\"code\":\"internal\",\"message\":\"audit log unavailable\"}}`\n2. **B** `GET /wallets/w2` → 200 `{\"id\":\"w2\",\"owner\":\"Tunde (synthetic)\",\"balance\":200000}`\n\nAsync steps resolved in this order: auditLog(A) throws\n\n- Expected: Total across wallets stays ₦7,000.00; a failed transfer changes no balance.\n- Actual: Total is ₦6,000.00: w1 lost ₦1,000.00 and w2 never received it.\n\n## ✓ Transfers never overdraw the sender\n\nHeld after 100 runs.\n\n## ✓ A retried withdrawal debits once\n\nHeld after 100 runs.\n"
+    "markdown": "# Reaper Report: run_fx_vulnerable\n\n- Target: `sandbox:vulnerable`\n- Mode: both\n- Seed: 1729\n- Runs per invariant: 100\n- Started: 2026-11-28T12:00:00.000Z\n\n**3 violated, 2 held.**\n\nA held invariant means no violation was found in this run. It does not prove the API is correct.\n\n## ✝ Balance never goes below zero\n\n> 2 requests, one balance check, ₦5,000.00 from nowhere.\n\n- Invariant: `inv_nonneg_withdraw` (non_negative_balance) on `POST /wallets/{id}/withdraw`\n- Found after 2 of 100 runs\n- Real HTTP burst: 50 of 50 bursts broke it\n- Replay: seed 1729, path `1:0:0:0` (failure `fail_nonneg_withdraw_1729`)\n\n**Minimal reproduction**\n\n1. **A** `POST /wallets/w1/withdraw` `{\"amount\":500000}` → 200 `{\"walletId\":\"w1\",\"balance\":-500000,\"transactionId\":\"tx_0002\"}`\n2. **B** `POST /wallets/w1/withdraw` `{\"amount\":500000}` → 200 `{\"walletId\":\"w1\",\"balance\":0,\"transactionId\":\"tx_0001\"}`\n\nAsync steps resolved in this order: fraudCheck(B) → fraudCheck(A)\n\n- Expected: Every wallet stays at or above ₦0.00; a request the wallet can no longer afford is refused.\n- Actual: w1 ended at −₦5,000.00 after 2 concurrent requests (statuses 200, 200).\n\n## ✝ A retried deposit credits once\n\n> Asked once, applied 2 times.\n\n- Invariant: `inv_idem_deposit` (idempotency) on `POST /wallets/{id}/deposit`\n- Found after 1 of 100 runs\n- Real HTTP burst: 50 of 50 bursts broke it\n- Replay: seed 1729, path `0:0:0` (failure `fail_idem_deposit_1729`)\n\n**Minimal reproduction**\n\n1. **A** `POST /wallets/w1/deposit` Idempotency-Key: key-0 `{\"amount\":500000}` → 201 `{\"walletId\":\"w1\",\"balance\":1000000,\"transactionId\":\"tx_0001\"}`\n2. **B** `POST /wallets/w1/deposit` Idempotency-Key: key-0 `{\"amount\":500000}` → 201 `{\"walletId\":\"w1\",\"balance\":1500000,\"transactionId\":\"tx_0002\"}`\n\nAsync steps resolved in this order: auditLog(A) → auditLog(B)\n\n- Expected: Sending it 2 times with one Idempotency-Key has the same effect as sending it once (w1 ₦5,000.00 → ₦10,000.00) and every repeat gets the first response (201).\n- Actual: w1 ₦5,000.00 → ₦15,000.00; statuses 201, 201; 2 different transactions (tx_0001, tx_0002).\n\n## ✝ Transfers never create or destroy money\n\n> ₦5,000.00 left one wallet and never arrived at the other.\n\n- Invariant: `inv_conservation_transfer` (transfer_conservation) on `POST /transfers`\n- Found after 1 of 100 runs\n- Replay: seed 1729, path `0:0:0` (failure `fail_conservation_transfer_1729`)\n\n**Minimal reproduction**\n\n1. **A** `POST /transfers` `{\"fromWalletId\":\"w1\",\"toWalletId\":\"w2\",\"amount\":500000}` → 500 `{\"error\":{\"code\":\"internal\",\"message\":\"auditLog unavailable (fault injected by ContractReaper)\"}}`\n\nAsync steps resolved in this order: auditLog(A) throws\n\n- Expected: The total across all wallets stays ₦7,000.00, even when a transfer fails halfway.\n- Actual: The total is ₦2,000.00 (w1 ₦5,000.00 → ₦0.00; statuses 500).\n\n## ✓ Transfers never overdraw the sender\n\nHeld after 100 runs.\n\n- Real HTTP burst: 0 of 50 bursts broke it\n\n## ✓ A retried withdrawal debits once\n\nHeld after 100 runs.\n\n- Real HTTP burst: 0 of 50 bursts broke it\n"
   }
 }

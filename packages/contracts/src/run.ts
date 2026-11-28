@@ -4,7 +4,8 @@ import { Kobo } from './money.js';
 
 export const Step = z
   .object({
-    actor: z.enum(['A', 'B']),
+    /** Which simulated client sent it: A, B, C, ... */
+    actor: z.string().regex(/^[A-P]$/),
     request: z
       .object({
         method: z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']),
@@ -48,6 +49,8 @@ export const Failure = z
     timeline: z.array(TimelineEntry),
     expected: z.string().min(1),
     actual: z.string().min(1),
+    /** One line for the tombstone, e.g. "2 requests, one balance check, ₦5,000.00 from nowhere." */
+    epitaph: z.string().min(1),
   })
   .strict();
 export type Failure = z.infer<typeof Failure>;

@@ -45,6 +45,8 @@ export interface TargetConfig<Db extends TargetDatabase = TargetDatabase> {
   createDb(): Db;
   /** Loads the starting fixture. */
   seed(db: Db): void;
+  /** Every account's balance in kobo, keyed by id. The engine checks invariants against this. */
+  balances(db: Db): Record<string, number>;
   createApp(options: { db: Db; deps: TargetDeps; variant: TargetVariant }): RequestHandler;
   /** Names of the injected async steps the scheduler may reorder. */
   boundaries: Array<keyof TargetBoundaries>;

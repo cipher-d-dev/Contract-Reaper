@@ -9,6 +9,10 @@ const config: TargetConfig<WalletDb> = {
   sources: ['src/vulnerable/*.ts', 'src/app.ts'],
   createDb: () => createDb(),
   seed,
+  balances: (db) =>
+    Object.fromEntries(
+      (db.prepare('SELECT id, balance FROM wallets ORDER BY id').all() as Array<{ id: string; balance: number }>).map((w) => [w.id, w.balance]),
+    ),
   createApp: ({ db, deps, variant }) => createApp({ db, deps, variant }),
   boundaries: ['fraudCheck', 'auditLog'],
 };

@@ -1,0 +1,25 @@
+{
+  "name": "@contractreaper/core",
+  "version": "0.0.0",
+  "description": "The ContractReaper engine: run approved invariants, shrink and replay failures, write reports and bugfix specs.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@contractreaper/contracts": "0.0.0",
+    "fast-check": "3.23.2"
+  },
+  "devDependencies": {
+    "@contractreaper/wallet-api": "0.0.0"
+  }
+}

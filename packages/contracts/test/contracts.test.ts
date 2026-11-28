@@ -148,8 +148,8 @@ describe('fixtures/', () => {
     expect(() => checkIntegrity(files)).not.toThrow();
   });
 
-  it('matches scripts/fixtures.ts (run `npm run fixtures` if this fails)', () => {
-    for (const [name, data] of Object.entries(buildFixtures())) {
+  it('matches scripts/fixtures.ts and the engine (run `npm run fixtures` if this fails)', async () => {
+    for (const [name, data] of Object.entries(await buildFixtures())) {
       expect(readFixture(name), name).toEqual(data);
     }
   });

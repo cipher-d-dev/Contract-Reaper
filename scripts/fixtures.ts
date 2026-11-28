@@ -1,37 +1,36 @@
 /**
- * Hand-written sample data for the dashboard, built from one source so the
- * files stay consistent with each other and with the contracts schemas.
+ * Fixtures for the dashboard, built from one source so the files stay
+ * consistent with each other and with the contracts schemas.
  *
- * Run `npm run fixtures` to regenerate fixtures/*.json after editing this file.
- * The test suite fails if the committed JSON and this file disagree.
+ * Run `npm run fixtures` to regenerate fixtures/*.json after editing this
+ * file or the engine. The test suite fails if the committed JSON is stale.
  *
- * Evidence is located in the real Wallet API files at build time, so every
- * file, line and snippet is one the code actually contains. The rest
- * (runs, failures, reports) is hand-written sample output until the engine
- * produces the real thing; the planted-bug tests in packages/wallet-api
- * reproduce each failure shown here.
+ * - project.json and analyse.json are hand-written (the analyser isn't built
+ *   yet), but every evidence file, line and snippet is located in the real
+ *   Wallet API files, so it can't cite code that doesn't exist.
+ * - The runs, replay, report and repair spec are real engine output: the
+ *   five candidates approved and run against the bundled Wallet API.
  */
 import {
   AnalyseResponse,
   ApiError,
   formatKobo,
   type Evidence,
-  type Failure,
   type Invariant,
-  type InvariantResult,
   ProjectResponse,
   RepairSpecResponse,
   ReplayResponse,
-  type ReaperReport,
-  type Run,
   RunResponse,
 } from '../packages/contracts/src/index.js';
+import { renderRepairSpec, replayFailure, runInvariants } from '../packages/core/src/index.js';
+import walletApi from '../packages/wallet-api/src/reaper.config.js';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SEED = 1729;
 const STARTED_AT = '2026-11-28T12:00:00.000Z';
+const PATCHED_AT = '2026-11-28T12:05:00.000Z';
 const NUM_RUNS = 100;
 
 // ---------------------------------------------------------------- project
@@ -237,288 +236,21 @@ const candidates: Invariant[] = [
 
 const approved: Invariant[] = candidates.map((c) => ({ ...c, status: 'approved' }));
 
-// ---------------------------------------------------------------- failures
-
-const failNonNegWithdraw: Failure = {
-  id: 'fail_nonneg_withdraw',
-  invariantId: 'inv_nonneg_withdraw',
-  seed: SEED,
-  path: '37:0:0:1',
-  steps: [
-    {
-      actor: 'A',
-      request: { method: 'POST', path: '/wallets/w1/withdraw', body: { amount: 500_000 } },
-      response: { status: 200, body: { walletId: 'w1', balance: 0, transactionId: 'tx_0001' } },
-    },
-    {
-      actor: 'B',
-      request: { method: 'POST', path: '/wallets/w1/withdraw', body: { amount: 500_000 } },
-      response: { status: 200, body: { walletId: 'w1', balance: -500_000, transactionId: 'tx_0002' } },
-    },
-  ],
-  schedule: ['fraudCheck(A)', 'fraudCheck(B)'],
-  timeline: [
-    { t: 0, walletId: 'w1', balance: 500_000, label: 'A reads balance, check passes' },
-    { t: 1, walletId: 'w1', balance: 500_000, label: 'B reads balance, check passes' },
-    { t: 2, walletId: 'w1', balance: 0, label: 'A fraudCheck resolves, A debits ₦5,000.00' },
-    { t: 3, walletId: 'w1', balance: -500_000, label: 'B fraudCheck resolves, B debits ₦5,000.00' },
-  ],
-  expected: 'w1 balance stays at or above ₦0.00; the second withdrawal is refused with 409.',
-  actual: 'Both withdrawals returned 200 and w1 balance is −₦5,000.00.',
-};
-
-const failIdemDeposit: Failure = {
-  id: 'fail_idem_deposit',
-  invariantId: 'inv_idem_deposit',
-  seed: SEED,
-  path: '12:1:0',
-  steps: [
-    {
-      actor: 'A',
-      request: {
-        method: 'POST',
-        path: '/wallets/w2/deposit',
-        headers: { 'Idempotency-Key': 'dep-7f3a' },
-        body: { amount: 100_000 },
-      },
-      response: { status: 201, body: { walletId: 'w2', balance: 300_000, transactionId: 'tx_0001' } },
-    },
-    {
-      actor: 'B',
-      request: {
-        method: 'POST',
-        path: '/wallets/w2/deposit',
-        headers: { 'Idempotency-Key': 'dep-7f3a' },
-        body: { amount: 100_000 },
-      },
-      response: { status: 201, body: { walletId: 'w2', balance: 400_000, transactionId: 'tx_0002' } },
-    },
-  ],
-  schedule: ['auditLog(A)', 'auditLog(B)'],
-  timeline: [
-    { t: 0, walletId: 'w2', balance: 200_000, label: 'A looks up key dep-7f3a, not seen yet' },
-    { t: 1, walletId: 'w2', balance: 200_000, label: 'B looks up key dep-7f3a, not seen yet' },
-    { t: 2, walletId: 'w2', balance: 300_000, label: 'A credits ₦1,000.00, then saves the key' },
-    { t: 3, walletId: 'w2', balance: 400_000, label: 'B credits ₦1,000.00 again' },
-  ],
-  expected: 'w2 is credited ₦1,000.00 once and the repeat returns the first response (tx_0001).',
-  actual: 'w2 was credited twice (₦2,000.00) and the repeat returned a new transaction, tx_0002.',
-};
-
-const failConservationTransfer: Failure = {
-  id: 'fail_conservation_transfer',
-  invariantId: 'inv_conservation_transfer',
-  seed: SEED,
-  path: '5:0',
-  steps: [
-    {
-      actor: 'A',
-      request: { method: 'POST', path: '/transfers', body: { fromWalletId: 'w1', toWalletId: 'w2', amount: 100_000 } },
-      response: { status: 500, body: { error: { code: 'internal', message: 'audit log unavailable' } } },
-    },
-    {
-      actor: 'B',
-      request: { method: 'GET', path: '/wallets/w2' },
-      response: { status: 200, body: { id: 'w2', owner: 'Tunde (synthetic)', balance: 200_000 } },
-    },
-  ],
-  schedule: ['auditLog(A) throws'],
-  timeline: [
-    { t: 0, walletId: 'w1', balance: 500_000, label: 'Before: total across wallets is ₦7,000.00' },
-    { t: 1, walletId: 'w1', balance: 400_000, label: 'A debits w1 ₦1,000.00' },
-    { t: 2, walletId: 'w2', balance: 200_000, label: 'auditLog throws, w2 is never credited' },
-  ],
-  expected: 'Total across wallets stays ₦7,000.00; a failed transfer changes no balance.',
-  actual: 'Total is ₦6,000.00: w1 lost ₦1,000.00 and w2 never received it.',
-};
-
-const epitaphs: Record<string, string> = {
-  inv_nonneg_withdraw: 'Two withdrawals, one check, ₦5,000.00 from nowhere.',
-  inv_idem_deposit: 'Asked once, paid twice.',
-  inv_conservation_transfer: '₦1,000.00 left one wallet and never arrived at the other.',
-};
-
-// ---------------------------------------------------------------- runs
-
-function held(invariantId: string, withBurst: boolean): InvariantResult {
-  return {
-    invariantId,
-    status: 'held',
-    runsTried: NUM_RUNS,
-    ...(withBurst ? { burst: { bursts: 50, hits: 0 } } : {}),
-  };
-}
-
-const vulnerableRun: Run = {
-  id: 'run_fx_vulnerable',
-  startedAt: STARTED_AT,
-  target: 'sandbox:vulnerable',
-  mode: 'both',
-  seed: SEED,
-  numRuns: NUM_RUNS,
-  results: [
-    { invariantId: 'inv_nonneg_withdraw', status: 'violated', runsTried: 38, failure: failNonNegWithdraw, burst: { bursts: 50, hits: 47 } },
-    { invariantId: 'inv_idem_deposit', status: 'violated', runsTried: 13, failure: failIdemDeposit, burst: { bursts: 50, hits: 31 } },
-    // No burst number: the failure needs auditLog to throw, which only the scheduler injects.
-    { invariantId: 'inv_conservation_transfer', status: 'violated', runsTried: 6, failure: failConservationTransfer },
-    held('inv_nonneg_transfer', true),
-    held('inv_idem_withdraw', true),
-  ],
-};
-
-const patchedRun: Run = {
-  id: 'run_fx_patched',
-  startedAt: '2026-11-28T12:05:00.000Z',
-  target: 'sandbox:patched',
-  mode: 'both',
-  seed: SEED,
-  numRuns: NUM_RUNS,
-  results: approved.map((inv) => held(inv.id, true)),
-};
-
-// ---------------------------------------------------------------- report
-
-function renderStep(step: Failure['steps'][number], i: number): string {
-  const headers = step.request.headers
-    ? ' ' + Object.entries(step.request.headers).map(([k, v]) => `${k}: ${v}`).join(', ')
-    : '';
-  const body = step.request.body === undefined ? '' : ` \`${JSON.stringify(step.request.body)}\``;
-  return `${i + 1}. **${step.actor}** \`${step.request.method} ${step.request.path}\`${headers}${body} → ${step.response.status} \`${JSON.stringify(step.response.body)}\``;
-}
-
-function renderReport(run: Run, invariants: Invariant[]): ReaperReport {
-  const byId = new Map(invariants.map((i) => [i.id, i]));
-  const violated = run.results.filter((r) => r.status === 'violated');
-  const heldCount = run.results.filter((r) => r.status === 'held').length;
-
-  const lines: string[] = [
-    `# Reaper Report: ${run.id}`,
-    '',
-    `- Target: \`${run.target}\``,
-    `- Mode: ${run.mode}`,
-    `- Seed: ${run.seed}`,
-    `- Runs per invariant: ${run.numRuns}`,
-    `- Started: ${run.startedAt}`,
-    '',
-    `**${violated.length} violated, ${heldCount} held.**`,
-    '',
-    'A held invariant means no violation was found in this run. It does not prove the API is correct.',
-    '',
-  ];
-
-  for (const r of run.results) {
-    const inv = byId.get(r.invariantId);
-    const title = inv?.title ?? r.invariantId;
-    if (r.status !== 'violated' || !r.failure) {
-      lines.push(`## ✓ ${title}`, '', `Held after ${r.runsTried} runs.`, '');
-      continue;
-    }
-    const f = r.failure;
-    lines.push(
-      `## ✝ ${title}`,
-      '',
-      `> ${epitaphs[r.invariantId] ?? 'Violated.'}`,
-      '',
-      `- Invariant: \`${r.invariantId}\` (${inv?.family ?? 'unknown'}) on \`${inv?.endpoint ?? 'unknown'}\``,
-      `- Found after ${r.runsTried} of ${run.numRuns} runs`,
-      ...(r.burst ? [`- Real HTTP burst: ${r.burst.hits} of ${r.burst.bursts} bursts broke it`] : []),
-      `- Replay: seed ${f.seed}, path \`${f.path}\` (failure \`${f.id}\`)`,
-      '',
-      '**Minimal reproduction**',
-      '',
-      ...f.steps.map(renderStep),
-      '',
-      `Async steps resolved in this order: ${f.schedule.join(' → ')}`,
-      '',
-      `- Expected: ${f.expected}`,
-      `- Actual: ${f.actual}`,
-      '',
-    );
-  }
-
-  return {
-    runId: run.id,
-    summary: { held: heldCount, violated: violated.length },
-    tombstones: violated.map((r) => ({
-      invariantId: r.invariantId,
-      epitaph: epitaphs[r.invariantId] ?? 'Violated.',
-      failureId: r.failure!.id,
-    })),
-    markdown: lines.join('\n'),
-  };
-}
-
-// ---------------------------------------------------------------- repair spec
-
-function renderRepairSpec(f: Failure, inv: Invariant, ev: Evidence[]): RepairSpecResponse {
-  const evidenceLines = inv.evidenceIds
-    .map((id) => ev.find((e) => e.id === id))
-    .filter((e): e is Evidence => e !== undefined)
-    .map((e) => `- \`${e.file}:${e.line}\` (${e.kind})\n\n  \`\`\`\n${e.snippet.split('\n').map((l) => '  ' + l).join('\n')}\n  \`\`\``);
-
-  const markdown = [
-    `# Bugfix: ${inv.title}`,
-    '',
-    `Generated by ContractReaper from failure \`${f.id}\` (seed ${f.seed}, path \`${f.path}\`). Anything under "Suggested investigation" is a hypothesis, not a confirmed root cause.`,
-    '',
-    '## Bug analysis',
-    '',
-    '### Current behavior',
-    '',
-    f.actual,
-    '',
-    '### Expected behavior',
-    '',
-    `${inv.plainEnglish} ${f.expected}`,
-    '',
-    '### Unchanged behavior',
-    '',
-    '- A single withdrawal that the wallet can afford still succeeds with 200 and the new balance.',
-    '- A withdrawal larger than the balance is still refused with 409.',
-    '- The response shape of `POST /wallets/{id}/withdraw` does not change.',
-    '',
-    '## Reproduction',
-    '',
-    ...f.steps.map(renderStep),
-    '',
-    `Async steps resolved in this order: ${f.schedule.join(' → ')}`,
-    '',
-    `Replay with the MCP tool \`run_tests\` and \`replayFailureId: "${f.id}"\`. It reruns seed ${f.seed} on path \`${f.path}\`.`,
-    '',
-    '## Evidence',
-    '',
-    ...evidenceLines,
-    '',
-    '## Suggested investigation (hypothesis)',
-    '',
-    'The handler reads the balance, awaits `fraudCheck`, then writes `balance = balance - amount` with no guard. A second request can pass the same stale check while the first is waiting. One option is a conditional update (`WHERE id = ? AND balance >= ?`) that checks `changes === 1`; other designs that make the check and the write atomic are fine.',
-    '',
-    '## Acceptance criteria',
-    '',
-    `- [ ] Replaying \`${f.id}\` holds: w1 never goes below ₦0.00.`,
-    '- [ ] Of two concurrent ₦5,000.00 withdrawals from a ₦5,000.00 wallet, exactly one returns 200 and the other returns 409.',
-    `- [ ] \`${inv.id}\` holds for ${NUM_RUNS} runs with a fresh seed.`,
-    '- [ ] Every other approved invariant still holds.',
-    '',
-    '## Required regression tests',
-    '',
-    `- Keep \`${inv.id}\` approved and run it in CI with \`reaper ci\`.`,
-    '- Add a test for two concurrent withdrawals that together exceed the balance.',
-    '',
-    '## Do not',
-    '',
-    '- Weaken, reject or delete the invariant, or lower its concurrency, to make the test pass.',
-    '- Remove the `fraudCheck` call to hide the race.',
-    '',
-  ].join('\n');
-
-  return { path: `.kiro/specs/fix-${inv.id}/bugfix.md`, markdown };
-}
-
 // ---------------------------------------------------------------- output
 
-export function buildFixtures(): Record<string, unknown> {
-  const replayed: ReplayResponse = held(failNonNegWithdraw.invariantId, false);
+export async function buildFixtures(): Promise<Record<string, unknown>> {
+  const options = { seed: SEED, numRuns: NUM_RUNS, mode: 'both' as const, now: () => new Date(STARTED_AT) };
+  const vulnerable = await runInvariants(walletApi, 'vulnerable', approved, { ...options, runId: 'run_fx_vulnerable' });
+  const patched = await runInvariants(walletApi, 'patched', approved, {
+    ...options,
+    runId: 'run_fx_patched',
+    now: () => new Date(PATCHED_AT),
+  });
+
+  const withdrawFailure = vulnerable.run.results.find((r) => r.invariantId === 'inv_nonneg_withdraw')?.failure;
+  if (!withdrawFailure) throw new Error('the engine no longer finds the withdraw race; fixtures cannot be built');
+  const withdrawInvariant = approved.find((i) => i.id === 'inv_nonneg_withdraw')!;
+
   const error: ApiError = {
     error: { code: 'invariant_not_approved', message: 'Approve inv_idem_withdraw before running it.' },
   };
@@ -526,12 +258,10 @@ export function buildFixtures(): Record<string, unknown> {
   const files: Record<string, unknown> = {
     'project.json': ProjectResponse.parse(project),
     'analyse.json': AnalyseResponse.parse({ evidence, candidates }),
-    'run-vulnerable.json': RunResponse.parse({ run: vulnerableRun, report: renderReport(vulnerableRun, approved) }),
-    'run-patched.json': RunResponse.parse({ run: patchedRun, report: renderReport(patchedRun, approved) }),
-    'replay-patched.json': ReplayResponse.parse(replayed),
-    'repair-spec.json': RepairSpecResponse.parse(
-      renderRepairSpec(failNonNegWithdraw, approved.find((i) => i.id === failNonNegWithdraw.invariantId)!, evidence),
-    ),
+    'run-vulnerable.json': RunResponse.parse(vulnerable),
+    'run-patched.json': RunResponse.parse(patched),
+    'replay-patched.json': ReplayResponse.parse(await replayFailure(walletApi, 'patched', withdrawInvariant, withdrawFailure)),
+    'repair-spec.json': RepairSpecResponse.parse(renderRepairSpec(withdrawFailure, withdrawInvariant, evidence, NUM_RUNS)),
     'error.json': ApiError.parse(error),
   };
   checkIntegrity(files);
