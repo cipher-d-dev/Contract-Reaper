@@ -1,0 +1,40 @@
+{
+  "mode": "sandbox",
+  "name": "Wallet API (bundled sample)",
+  "endpoints": [
+    {
+      "endpoint": "POST /wallets",
+      "summary": "Create a wallet"
+    },
+    {
+      "endpoint": "GET /wallets/{id}",
+      "summary": "Get a wallet and its balance"
+    },
+    {
+      "endpoint": "POST /wallets/{id}/deposit",
+      "summary": "Add money to a wallet. Accepts an Idempotency-Key header."
+    },
+    {
+      "endpoint": "POST /wallets/{id}/withdraw",
+      "summary": "Take money out of a wallet. Accepts an Idempotency-Key header."
+    },
+    {
+      "endpoint": "POST /transfers",
+      "summary": "Move money from one wallet to another"
+    }
+  ],
+  "fixture": {
+    "wallets": [
+      {
+        "id": "w1",
+        "owner": "Ada (synthetic)",
+        "balance": 500000
+      },
+      {
+        "id": "w2",
+        "owner": "Tunde (synthetic)",
+        "balance": 200000
+      }
+    ]
+  }
+}

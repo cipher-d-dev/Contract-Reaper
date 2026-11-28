@@ -1,0 +1,26 @@
+{
+  "name": "contractreaper",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Finds the business rules a money API never wrote down, breaks them under concurrency, and hands Kiro a bugfix spec.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/contracts"
+  ],
+  "scripts": {
+    "build": "tsc -b packages/contracts",
+    "typecheck": "tsc -b packages/contracts && tsc -p tsconfig.scripts.json",
+    "test": "vitest run",
+    "fixtures": "tsx scripts/build-fixtures.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.1",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3",
+    "vitest": "2.1.8"
+  }
+}

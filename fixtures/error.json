@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "invariant_not_approved",
+    "message": "Approve inv_idem_withdraw before running it."
+  }
+}

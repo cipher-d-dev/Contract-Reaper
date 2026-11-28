@@ -1,0 +1,66 @@
+{
+  "run": {
+    "id": "run_fx_patched",
+    "startedAt": "2026-11-28T12:05:00.000Z",
+    "target": "sandbox:patched",
+    "mode": "both",
+    "seed": 1729,
+    "numRuns": 100,
+    "results": [
+      {
+        "invariantId": "inv_nonneg_withdraw",
+        "status": "held",
+        "runsTried": 100,
+        "burst": {
+          "bursts": 50,
+          "hits": 0
+        }
+      },
+      {
+        "invariantId": "inv_idem_deposit",
+        "status": "held",
+        "runsTried": 100,
+        "burst": {
+          "bursts": 50,
+          "hits": 0
+        }
+      },
+      {
+        "invariantId": "inv_conservation_transfer",
+        "status": "held",
+        "runsTried": 100,
+        "burst": {
+          "bursts": 50,
+          "hits": 0
+        }
+      },
+      {
+        "invariantId": "inv_nonneg_transfer",
+        "status": "held",
+        "runsTried": 100,
+        "burst": {
+          "bursts": 50,
+          "hits": 0
+        }
+      },
+      {
+        "invariantId": "inv_idem_withdraw",
+        "status": "held",
+        "runsTried": 100,
+        "burst": {
+          "bursts": 50,
+          "hits": 0
+        }
+      }
+    ]
+  },
+  "report": {
+    "runId": "run_fx_patched",
+    "summary": {
+      "held": 5,
+      "violated": 0
+    },
+    "tombstones": [],
+    "markdown": "# Reaper Report: run_fx_patched\n\n- Target: `sandbox:patched`\n- Mode: both\n- Seed: 1729\n- Runs per invariant: 100\n- Started: 2026-11-28T12:05:00.000Z\n\n**0 violated, 5 held.**\n\nA held invariant means no violation was found in this run. It does not prove the API is correct.\n\n## ✓ Balance never goes below zero\n\nHeld after 100 runs.\n\n## ✓ A retried deposit credits once\n\nHeld after 100 runs.\n\n## ✓ Transfers never create or destroy money\n\nHeld after 100 runs.\n\n## ✓ Transfers never overdraw the sender\n\nHeld after 100 runs.\n\n## ✓ A retried withdrawal debits once\n\nHeld after 100 runs.\n"
+  }
+}

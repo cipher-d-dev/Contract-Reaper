@@ -1,0 +1,148 @@
+{
+  "evidence": [
+    {
+      "id": "ev_openapi_balance_min0",
+      "kind": "non_negative_field",
+      "source": "openapi",
+      "file": "packages/wallet-api/openapi.yaml",
+      "line": 112,
+      "snippet": "balance:\n  type: integer\n  description: Balance in kobo\n  minimum: 0"
+    },
+    {
+      "id": "ev_openapi_deposit_idem",
+      "kind": "idempotency_header",
+      "source": "openapi",
+      "file": "packages/wallet-api/openapi.yaml",
+      "line": 38,
+      "snippet": "- name: Idempotency-Key\n  in: header\n  required: false\n  schema: { type: string }",
+      "endpoint": "POST /wallets/{id}/deposit"
+    },
+    {
+      "id": "ev_openapi_withdraw_idem",
+      "kind": "idempotency_header",
+      "source": "openapi",
+      "file": "packages/wallet-api/openapi.yaml",
+      "line": 61,
+      "snippet": "- name: Idempotency-Key\n  in: header\n  required: false\n  schema: { type: string }",
+      "endpoint": "POST /wallets/{id}/withdraw"
+    },
+    {
+      "id": "ev_openapi_transfer_shape",
+      "kind": "transfer_shape",
+      "source": "openapi",
+      "file": "packages/wallet-api/openapi.yaml",
+      "line": 84,
+      "snippet": "required: [fromWalletId, toWalletId, amount]\nproperties:\n  fromWalletId: { type: string }\n  toWalletId: { type: string }\n  amount: { type: integer, minimum: 1 }",
+      "endpoint": "POST /transfers"
+    },
+    {
+      "id": "ev_code_withdraw_check_then_act",
+      "kind": "check_then_act",
+      "source": "code",
+      "file": "packages/wallet-api/src/vulnerable/withdraw.ts",
+      "line": 14,
+      "snippet": "const { balance } = db.prepare('SELECT balance FROM wallets WHERE id = ?').get(id);\nif (balance < amount) return res.status(409).json(insufficientFunds());\nawait deps.fraudCheck({ walletId: id, amount });\ndb.prepare('UPDATE wallets SET balance = balance - ? WHERE id = ?').run(amount, id);",
+      "endpoint": "POST /wallets/{id}/withdraw"
+    },
+    {
+      "id": "ev_code_deposit_key_late",
+      "kind": "check_then_act",
+      "source": "code",
+      "file": "packages/wallet-api/src/vulnerable/deposit.ts",
+      "line": 12,
+      "snippet": "const seen = db.prepare('SELECT response FROM idempotency_keys WHERE key = ?').get(key);\nif (seen) return res.status(201).json(JSON.parse(seen.response));\nawait deps.auditLog({ type: 'deposit', walletId: id, amount });\n// ...credit, then save the key\ndb.prepare('INSERT INTO idempotency_keys (key, response) VALUES (?, ?)').run(key, body);",
+      "endpoint": "POST /wallets/{id}/deposit"
+    },
+    {
+      "id": "ev_code_transfer_multi_write",
+      "kind": "multi_write_no_tx",
+      "source": "code",
+      "file": "packages/wallet-api/src/vulnerable/transfer.ts",
+      "line": 16,
+      "snippet": "debit.run(amount, fromWalletId, amount);\nawait deps.auditLog({ type: 'transfer', fromWalletId, toWalletId, amount });\ncredit.run(amount, toWalletId);",
+      "endpoint": "POST /transfers"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "inv_nonneg_withdraw",
+      "title": "Balance never goes below zero",
+      "plainEnglish": "Two withdrawals at the same time must not spend money the wallet does not have.",
+      "evidenceIds": [
+        "ev_openapi_balance_min0",
+        "ev_code_withdraw_check_then_act"
+      ],
+      "confidence": "high",
+      "origin": "template",
+      "status": "candidate",
+      "family": "non_negative_balance",
+      "endpoint": "POST /wallets/{id}/withdraw",
+      "field": "balance",
+      "concurrency": 2
+    },
+    {
+      "id": "inv_idem_deposit",
+      "title": "A retried deposit credits once",
+      "plainEnglish": "Sending the same deposit twice with one Idempotency-Key must credit the wallet once and return the first response.",
+      "evidenceIds": [
+        "ev_openapi_deposit_idem",
+        "ev_code_deposit_key_late"
+      ],
+      "confidence": "high",
+      "origin": "template",
+      "status": "candidate",
+      "family": "idempotency",
+      "endpoint": "POST /wallets/{id}/deposit",
+      "header": "Idempotency-Key",
+      "repeats": 2
+    },
+    {
+      "id": "inv_conservation_transfer",
+      "title": "Transfers never create or destroy money",
+      "plainEnglish": "The total across all wallets stays the same after any transfer, even one that fails halfway.",
+      "evidenceIds": [
+        "ev_openapi_transfer_shape",
+        "ev_code_transfer_multi_write"
+      ],
+      "confidence": "high",
+      "origin": "template",
+      "status": "candidate",
+      "family": "transfer_conservation",
+      "endpoint": "POST /transfers",
+      "fromField": "fromWalletId",
+      "toField": "toWalletId",
+      "amountField": "amount"
+    },
+    {
+      "id": "inv_nonneg_transfer",
+      "title": "Transfers never overdraw the sender",
+      "plainEnglish": "Two transfers out of one wallet at the same time must not take its balance below zero.",
+      "evidenceIds": [
+        "ev_openapi_balance_min0",
+        "ev_openapi_transfer_shape"
+      ],
+      "confidence": "medium",
+      "origin": "template",
+      "status": "candidate",
+      "family": "non_negative_balance",
+      "endpoint": "POST /transfers",
+      "field": "balance",
+      "concurrency": 2
+    },
+    {
+      "id": "inv_idem_withdraw",
+      "title": "A retried withdrawal debits once",
+      "plainEnglish": "Sending the same withdrawal twice with one Idempotency-Key must debit the wallet once and return the first response.",
+      "evidenceIds": [
+        "ev_openapi_withdraw_idem"
+      ],
+      "confidence": "medium",
+      "origin": "template",
+      "status": "candidate",
+      "family": "idempotency",
+      "endpoint": "POST /wallets/{id}/withdraw",
+      "header": "Idempotency-Key",
+      "repeats": 2
+    }
+  ]
+}
