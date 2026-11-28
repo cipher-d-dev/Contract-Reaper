@@ -16,9 +16,9 @@ Early. This is what exists today:
 | `fixtures/`: API responses so the dashboard can be built before the API routes exist | Done; runs and reports are real engine output |
 | `packages/wallet-api`: sample Wallet API with 3 planted bugs, vulnerable and patched | Done, each bug reproduced by tests |
 | `packages/core`: run, shrink, replay, report, repair | Done, tested against the Wallet API |
-| `packages/core`: analyse and propose (evidence extraction) | Not started |
-| `packages/mcp`: MCP server for Kiro | Not started |
-| `packages/cli`: the `reaper` command | Not started |
+| `packages/core`: analyse and propose | OpenAPI evidence done; source-code evidence not started |
+| `packages/mcp`: MCP server for Kiro | Done, 5 tools, tested over MCP |
+| `packages/cli`: the `reaper` command | Done, tested |
 | `apps/web`: Next.js dashboard | Not started |
 
 ## Quick start
@@ -30,14 +30,32 @@ npm install
 npm test
 ```
 
+### Find the bugs in the bundled Wallet API
+
+```bash
+npm run build
+npm run reaper -- analyse
+npm run reaper -- approve --all-recommended
+npm run reaper -- run --seed 1729
+```
+
+The run finds three violations, for example `fail_nonneg_withdraw_1729`: two ₦5,000.00 withdrawals from a ₦5,000.00 wallet leave it at −₦5,000.00. Then:
+
+```bash
+npm run reaper -- repair fail_nonneg_withdraw_1729
+npm run reaper -- replay fail_nonneg_withdraw_1729
+```
+
+`repair` writes a Kiro bugfix spec to `.kiro/specs/fix-inv_nonneg_withdraw/bugfix.md`. `replay` reruns the same seed and path: red until the code in `packages/wallet-api/src/vulnerable/withdraw.ts` is fixed, green after. See [packages/cli](packages/cli/README.md) for every command, and [packages/mcp](packages/mcp/README.md) to connect Kiro.
+
 Other scripts:
 
 | Command | Does |
 |---|---|
-| `npm run build` | Compiles `packages/contracts` to `dist/` |
-| `npm run typecheck` | Type-checks the packages and scripts |
+| `npm run build` | Compiles every package |
+| `npm run typecheck` | Type-checks the packages, scripts and tests |
 | `npm run fixtures` | Regenerates `fixtures/*.json` from `scripts/fixtures.ts` |
-| `npm run wallet -- --variant vulnerable` | Builds and runs the sample Wallet API on `http://127.0.0.1:3000` |
+| `npm run wallet -- --variant vulnerable` | Runs the sample Wallet API on `http://127.0.0.1:3000` |
 
 ## Repo layout
 

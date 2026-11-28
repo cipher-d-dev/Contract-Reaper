@@ -1,0 +1,19 @@
+{
+  "name": "@contractreaper/mcp",
+  "version": "0.0.0",
+  "description": "Local stdio MCP server that lets Kiro run approved invariants, read failures and write bugfix specs.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "contractreaper-mcp": "./dist/bin.js"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@contractreaper/contracts": "0.0.0",
+    "@contractreaper/core": "0.0.0",
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "zod": "3.25.76"
+  }
+}

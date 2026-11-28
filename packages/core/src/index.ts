@@ -5,3 +5,6 @@ export { inject, type InjectRequest, type InjectResponse } from './inject.js';
 export { executeScheduled, executeBurst, type Scenario, type Trace, type RequestSpec } from './execute.js';
 export { planFor, type FamilyPlan, type Verdict } from './families.js';
 export { createIds, FIXED_CLOCK } from './ids.js';
+export { analyseOpenApi, AnalysisError, type Analysis, type AnalysedEndpoint } from './analyse.js';
+export { Workspace, WorkspaceError, WorkspaceConfig, BUNDLED_TARGET, type StoredAnalysis, type WorkspaceRunOptions } from './workspace.js';
+export type { TargetDescription } from './worker.js';

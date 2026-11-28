@@ -1,0 +1,17 @@
+{
+  "name": "@contractreaper/cli",
+  "version": "0.0.0",
+  "description": "The `reaper` command: analyse, approve, run, replay, repair, ci.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "reaper": "./dist/bin.js"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "dependencies": {
+    "@contractreaper/contracts": "0.0.0",
+    "@contractreaper/core": "0.0.0"
+  }
+}

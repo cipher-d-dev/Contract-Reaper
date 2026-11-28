@@ -8,3 +8,4 @@ coverage/
 # Local engine state written inside a target project
 .contractreaper/
 # .kiro/ is committed on purpose. Do not ignore it.
+.tmp/

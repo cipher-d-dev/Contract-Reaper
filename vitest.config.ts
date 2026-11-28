@@ -10,5 +10,7 @@ export default defineConfig({
   },
   test: {
     include: ['packages/*/test/**/*.test.ts'],
+    // CLI and MCP tests spawn the engine in a child process.
+    testTimeout: 60_000,
   },
 });
