@@ -9,13 +9,15 @@
     "node": ">=20"
   },
   "workspaces": [
-    "packages/contracts"
+    "packages/contracts",
+    "packages/wallet-api"
   ],
   "scripts": {
-    "build": "tsc -b packages/contracts",
-    "typecheck": "tsc -b packages/contracts && tsc -p tsconfig.scripts.json",
+    "build": "tsc -b packages/contracts packages/wallet-api",
+    "typecheck": "tsc -b packages/contracts packages/wallet-api && tsc -p tsconfig.scripts.json && tsc -p tsconfig.test.json",
     "test": "vitest run",
-    "fixtures": "tsx scripts/build-fixtures.ts"
+    "fixtures": "tsx scripts/build-fixtures.ts",
+    "wallet": "npm run build && npm run start -w @contractreaper/wallet-api --"
   },
   "devDependencies": {
     "@types/node": "22.10.1",

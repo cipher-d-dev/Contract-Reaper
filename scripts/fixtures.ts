@@ -5,9 +5,11 @@
  * Run `npm run fixtures` to regenerate fixtures/*.json after editing this file.
  * The test suite fails if the committed JSON and this file disagree.
  *
- * File paths and line numbers in the evidence point at where the bundled
- * Wallet API will live. They are placeholders until that package exists;
- * once the engine runs, real output replaces these files.
+ * Evidence is located in the real Wallet API files at build time, so every
+ * file, line and snippet is one the code actually contains. The rest
+ * (runs, failures, reports) is hand-written sample output until the engine
+ * produces the real thing; the planted-bug tests in packages/wallet-api
+ * reproduce each failure shown here.
  */
 import {
   AnalyseResponse,
@@ -24,6 +26,9 @@ import {
   type Run,
   RunResponse,
 } from '../packages/contracts/src/index.js';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const SEED = 1729;
 const STARTED_AT = '2026-11-28T12:00:00.000Z';
@@ -53,6 +58,30 @@ const project: ProjectResponse = {
 
 const OPENAPI = 'packages/wallet-api/openapi.yaml';
 const SRC = 'packages/wallet-api/src/vulnerable';
+const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+/**
+ * Finds `lines` (compared trimmed) in a repo file, starting after the first
+ * line containing `after`, and returns the 1-based line number and the
+ * snippet as it appears in the file, dedented. Throws if it isn't there, so
+ * the fixtures can't cite code that doesn't exist.
+ */
+function locate(file: string, lines: string[], after?: string): { line: number; snippet: string } {
+  const text = readFileSync(join(REPO_ROOT, file), 'utf8').split('\n');
+  let from = 0;
+  if (after !== undefined) {
+    from = text.findIndex((l) => l.includes(after));
+    if (from < 0) throw new Error(`${file}: anchor not found: ${after}`);
+  }
+  for (let i = from; i + lines.length <= text.length; i++) {
+    if (lines.every((l, j) => text[i + j]!.trim() === l.trim())) {
+      const found = text.slice(i, i + lines.length);
+      const indent = Math.min(...found.map((l) => l.length - l.trimStart().length));
+      return { line: i + 1, snippet: found.map((l) => l.slice(indent)).join('\n') };
+    }
+  }
+  throw new Error(`${file}: snippet not found: ${lines[0]}`);
+}
 
 const evidence: Evidence[] = [
   {
@@ -60,16 +89,14 @@ const evidence: Evidence[] = [
     kind: 'non_negative_field',
     source: 'openapi',
     file: OPENAPI,
-    line: 112,
-    snippet: 'balance:\n  type: integer\n  description: Balance in kobo\n  minimum: 0',
+    ...locate(OPENAPI, ['balance:', 'type: integer', 'description: Balance in kobo', 'minimum: 0'], 'Wallet:'),
   },
   {
     id: 'ev_openapi_deposit_idem',
     kind: 'idempotency_header',
     source: 'openapi',
     file: OPENAPI,
-    line: 38,
-    snippet: '- name: Idempotency-Key\n  in: header\n  required: false\n  schema: { type: string }',
+    ...locate(OPENAPI, ['- name: Idempotency-Key', 'in: header', 'required: false'], '/wallets/{id}/deposit:'),
     endpoint: 'POST /wallets/{id}/deposit',
   },
   {
@@ -77,8 +104,7 @@ const evidence: Evidence[] = [
     kind: 'idempotency_header',
     source: 'openapi',
     file: OPENAPI,
-    line: 61,
-    snippet: '- name: Idempotency-Key\n  in: header\n  required: false\n  schema: { type: string }',
+    ...locate(OPENAPI, ['- name: Idempotency-Key', 'in: header', 'required: false'], '/wallets/{id}/withdraw:'),
     endpoint: 'POST /wallets/{id}/withdraw',
   },
   {
@@ -86,8 +112,17 @@ const evidence: Evidence[] = [
     kind: 'transfer_shape',
     source: 'openapi',
     file: OPENAPI,
-    line: 84,
-    snippet: 'required: [fromWalletId, toWalletId, amount]\nproperties:\n  fromWalletId: { type: string }\n  toWalletId: { type: string }\n  amount: { type: integer, minimum: 1 }',
+    ...locate(
+      OPENAPI,
+      [
+        'required: [fromWalletId, toWalletId, amount]',
+        'properties:',
+        'fromWalletId: { type: string }',
+        'toWalletId: { type: string }',
+        'amount: { type: integer, minimum: 1 }',
+      ],
+      '/transfers:',
+    ),
     endpoint: 'POST /transfers',
   },
   {
@@ -95,9 +130,11 @@ const evidence: Evidence[] = [
     kind: 'check_then_act',
     source: 'code',
     file: `${SRC}/withdraw.ts`,
-    line: 14,
-    snippet:
-      "const { balance } = db.prepare('SELECT balance FROM wallets WHERE id = ?').get(id);\nif (balance < amount) return res.status(409).json(insufficientFunds());\nawait deps.fraudCheck({ walletId: id, amount });\ndb.prepare('UPDATE wallets SET balance = balance - ? WHERE id = ?').run(amount, id);",
+    ...locate(`${SRC}/withdraw.ts`, [
+      'if (wallet.balance < amount) return insufficientFunds(id);',
+      'await deps.fraudCheck({ walletId: id, amount });',
+      "db.prepare('UPDATE wallets SET balance = balance - ? WHERE id = ?').run(amount, id);",
+    ]),
     endpoint: 'POST /wallets/{id}/withdraw',
   },
   {
@@ -105,9 +142,11 @@ const evidence: Evidence[] = [
     kind: 'check_then_act',
     source: 'code',
     file: `${SRC}/deposit.ts`,
-    line: 12,
-    snippet:
-      "const seen = db.prepare('SELECT response FROM idempotency_keys WHERE key = ?').get(key);\nif (seen) return res.status(201).json(JSON.parse(seen.response));\nawait deps.auditLog({ type: 'deposit', walletId: id, amount });\n// ...credit, then save the key\ndb.prepare('INSERT INTO idempotency_keys (key, response) VALUES (?, ?)').run(key, body);",
+    ...locate(`${SRC}/deposit.ts`, [
+      'if (seen) return { status: 201, body: JSON.parse(seen.response) };',
+      "await deps.auditLog({ type: 'deposit', walletId: id, amount });",
+      "db.prepare('UPDATE wallets SET balance = balance + ? WHERE id = ?').run(amount, id);",
+    ]),
     endpoint: 'POST /wallets/{id}/deposit',
   },
   {
@@ -115,9 +154,12 @@ const evidence: Evidence[] = [
     kind: 'multi_write_no_tx',
     source: 'code',
     file: `${SRC}/transfer.ts`,
-    line: 16,
-    snippet:
-      "debit.run(amount, fromWalletId, amount);\nawait deps.auditLog({ type: 'transfer', fromWalletId, toWalletId, amount });\ncredit.run(amount, toWalletId);",
+    ...locate(`${SRC}/transfer.ts`, [
+      'if (debit.run(amount, fromWalletId, amount).changes !== 1) return insufficientFunds(fromWalletId);',
+      "deps.recorder.balance('write', fromWalletId, balanceOf(db, fromWalletId));",
+      "await deps.auditLog({ type: 'transfer', fromWalletId, toWalletId, amount });",
+      'credit.run(amount, toWalletId);',
+    ]),
     endpoint: 'POST /transfers',
   },
 ];
@@ -513,6 +555,11 @@ export function checkIntegrity(files: Record<string, unknown>): void {
   if (invariantIds.size !== analyse.candidates.length) fail('duplicate invariant id');
   for (const e of analyse.evidence) {
     if (e.endpoint && !endpoints.has(e.endpoint)) fail(`evidence ${e.id} names unknown endpoint ${e.endpoint}`);
+    const lines = readFileSync(join(REPO_ROOT, e.file), 'utf8').split('\n');
+    const at = lines.slice(e.line - 1, e.line - 1 + e.snippet.split('\n').length).map((l) => l.trim());
+    if (at.join('\n') !== e.snippet.split('\n').map((l) => l.trim()).join('\n')) {
+      fail(`evidence ${e.id} does not match ${e.file}:${e.line}`);
+    }
   }
   for (const c of analyse.candidates) {
     if (c.status !== 'candidate') fail(`${c.id} should be a candidate in analyse.json`);

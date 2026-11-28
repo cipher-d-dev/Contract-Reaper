@@ -28,4 +28,4 @@ npm run fixtures
 
 `npm test` checks every file against its schema, checks that the files agree with each other, and fails if the JSON is out of date.
 
-These are hand-written sample data. The file paths and line numbers in the evidence point at where the Wallet API will live, and will be replaced with real engine output once it runs.
+The evidence in `analyse.json` is located in the real Wallet API files when the fixtures are built, and `npm test` fails if a file, line or snippet stops matching. Runs, failures and reports are hand-written sample output until the engine produces the real thing. Each failure shown matches what the planted-bug tests in `packages/wallet-api` actually reproduce.

@@ -1,0 +1,32 @@
+{
+  "name": "@contractreaper/wallet-api",
+  "version": "0.0.0",
+  "description": "Sample Wallet API with three planted transactional bugs, in a vulnerable and a patched variant.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./reaper.config": {
+      "types": "./dist/reaper.config.d.ts",
+      "default": "./dist/reaper.config.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@contractreaper/contracts": "0.0.0",
+    "better-sqlite3": "11.7.0",
+    "express": "4.21.2"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "7.6.12",
+    "@types/express": "4.17.21"
+  }
+}

@@ -1,0 +1,174 @@
+openapi: 3.0.3
+info:
+  title: Wallet API (bundled sample)
+  version: 0.1.0
+  description: >
+    Synthetic wallet service bundled with ContractReaper. Money is integer
+    kobo (100 kobo = 1 naira). The vulnerable variant has three planted bugs.
+servers:
+  - url: http://127.0.0.1:3000
+paths:
+  /wallets:
+    post:
+      summary: Create a wallet
+      operationId: createWallet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [owner]
+              properties:
+                owner: { type: string, minLength: 1, maxLength: 100 }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Wallet' }
+        '400': { $ref: '#/components/responses/Error' }
+  /wallets/{id}/deposit:
+    post:
+      summary: Add money to a wallet
+      operationId: deposit
+      parameters:
+        - $ref: '#/components/parameters/WalletId'
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema: { type: string, minLength: 1, maxLength: 255 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AmountRequest' }
+      responses:
+        '201':
+          description: Credited
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BalanceChange' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /wallets/{id}/withdraw:
+    post:
+      summary: Take money out of a wallet
+      operationId: withdraw
+      parameters:
+        - $ref: '#/components/parameters/WalletId'
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema: { type: string, minLength: 1, maxLength: 255 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AmountRequest' }
+      responses:
+        '200':
+          description: Debited
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BalanceChange' }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /transfers:
+    post:
+      summary: Move money from one wallet to another
+      operationId: transfer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fromWalletId, toWalletId, amount]
+              properties:
+                fromWalletId: { type: string }
+                toWalletId: { type: string }
+                amount: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: Transferred
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [transactionId, fromWalletId, toWalletId, amount]
+                properties:
+                  transactionId: { type: string }
+                  fromWalletId: { type: string }
+                  toWalletId: { type: string }
+                  amount: { type: integer, minimum: 1 }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '500': { $ref: '#/components/responses/Error' }
+  /wallets/{id}:
+    get:
+      summary: Get a wallet and its balance
+      operationId: getWallet
+      parameters:
+        - $ref: '#/components/parameters/WalletId'
+      responses:
+        '200':
+          description: The wallet
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Wallet' }
+        '404': { $ref: '#/components/responses/Error' }
+components:
+  parameters:
+    WalletId:
+      name: id
+      in: path
+      required: true
+      schema: { type: string }
+  schemas:
+    Wallet:
+      type: object
+      required: [id, owner, balance]
+      properties:
+        id: { type: string }
+        owner: { type: string }
+        balance:
+          type: integer
+          description: Balance in kobo
+          minimum: 0
+    AmountRequest:
+      type: object
+      required: [amount]
+      properties:
+        amount:
+          type: integer
+          description: Amount in kobo
+          minimum: 1
+    BalanceChange:
+      type: object
+      required: [walletId, balance, transactionId]
+      properties:
+        walletId: { type: string }
+        balance:
+          type: integer
+          description: Balance in kobo
+          minimum: 0
+        transactionId: { type: string }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }
+  responses:
+    Error:
+      description: An error
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }

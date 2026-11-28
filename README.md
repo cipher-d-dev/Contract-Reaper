@@ -14,7 +14,7 @@ Early. This is what exists today:
 |---|---|
 | `packages/contracts`: shared types and Zod schemas, including the invariant DSL | Done, tested |
 | `fixtures/`: sample API responses so the dashboard can be built before the engine | Done, validated against the schemas |
-| `packages/wallet-api`: sample Wallet API with 3 planted bugs | Not started |
+| `packages/wallet-api`: sample Wallet API with 3 planted bugs, vulnerable and patched | Done, each bug reproduced by tests |
 | `packages/core`: analyse, propose, run, report, repair | Not started |
 | `packages/mcp`: MCP server for Kiro | Not started |
 | `packages/cli`: the `reaper` command | Not started |
@@ -36,6 +36,7 @@ Other scripts:
 | `npm run build` | Compiles `packages/contracts` to `dist/` |
 | `npm run typecheck` | Type-checks the packages and scripts |
 | `npm run fixtures` | Regenerates `fixtures/*.json` from `scripts/fixtures.ts` |
+| `npm run wallet -- --variant vulnerable` | Builds and runs the sample Wallet API on `http://127.0.0.1:3000` |
 
 ## Repo layout
 
