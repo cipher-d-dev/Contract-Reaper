@@ -9,3 +9,4 @@ coverage/
 .contractreaper/
 # .kiro/ is committed on purpose. Do not ignore it.
 .tmp/
+next-env.d.ts

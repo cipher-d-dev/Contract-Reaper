@@ -19,7 +19,8 @@ Early. This is what exists today:
 | `packages/core`: analyse and propose | OpenAPI evidence done; source-code evidence not started |
 | `packages/mcp`: MCP server for Kiro | Done, 5 tools, tested over MCP |
 | `packages/cli`: the `reaper` command | Done, tested |
-| `apps/web`: Next.js dashboard | Not started |
+| `apps/web`: dashboard API routes (sandbox and local mode) | Done, tested |
+| `apps/web`: dashboard screens | Not started |
 
 ## Quick start
 
@@ -56,6 +57,7 @@ Other scripts:
 | `npm run typecheck` | Type-checks the packages, scripts and tests |
 | `npm run fixtures` | Regenerates `fixtures/*.json` from `scripts/fixtures.ts` |
 | `npm run wallet -- --variant vulnerable` | Runs the sample Wallet API on `http://127.0.0.1:3000` |
+| `npm run web` | Runs the dashboard and its API on `http://localhost:3000` |
 
 ## Repo layout
 

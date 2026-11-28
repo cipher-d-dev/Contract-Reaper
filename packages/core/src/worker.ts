@@ -23,6 +23,8 @@ export interface TargetDescription {
   openapi: string;
   sources: string[];
   boundaries: string[];
+  /** Balances right after seeding, keyed by account id. */
+  balances: Record<string, number>;
 }
 
 async function loadTarget(path: string): Promise<TargetConfig> {
@@ -39,12 +41,21 @@ async function handle(req: WorkerRequest): Promise<unknown> {
   switch (req.op) {
     case 'describe': {
       const root = findPackageRoot(dirname(req.target));
+      const db = target.createDb();
+      let balances: Record<string, number>;
+      try {
+        target.seed(db);
+        balances = target.balances(db);
+      } finally {
+        db.close();
+      }
       const d: TargetDescription = {
         name: target.name,
         root,
         openapi: resolve(root, target.openapi),
         sources: target.sources,
         boundaries: target.boundaries,
+        balances,
       };
       return d;
     }

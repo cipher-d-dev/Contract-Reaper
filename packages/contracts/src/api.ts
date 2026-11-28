@@ -13,7 +13,14 @@ import { Failure, InvariantResult, Run } from './run.js';
 /** Every error: { error: { code, message } } with a 4xx or 5xx status. */
 export const ApiError = z
   .object({
-    error: z.object({ code: z.string().min(1), message: z.string().min(1) }).strict(),
+    error: z
+      .object({
+        code: z.string().min(1),
+        message: z.string().min(1),
+        /** What the developer can do about it, when there is something. */
+        next: z.string().min(1).optional(),
+      })
+      .strict(),
   })
   .strict();
 export type ApiError = z.infer<typeof ApiError>;
@@ -79,13 +86,26 @@ export const RunResponse = z.object({ run: Run, report: ReaperReport }).strict()
 export type RunResponse = z.infer<typeof RunResponse>;
 
 // POST /api/runs/replay
-export const ReplayRequest = z.object({ failure: Failure, target: Target }).strict();
+export const ReplayRequest = z
+  .object({
+    failure: Failure,
+    target: Target,
+    /** Sandbox only: the invariant as the browser approved it (e.g. with an edited concurrency). Defaults to the analysed one. */
+    invariant: Invariant.optional(),
+  })
+  .strict();
 export type ReplayRequest = z.infer<typeof ReplayRequest>;
 export const ReplayResponse = InvariantResult;
 export type ReplayResponse = z.infer<typeof ReplayResponse>;
 
 // POST /api/repair-specs
-export const RepairSpecRequest = z.object({ failure: Failure }).strict();
+export const RepairSpecRequest = z
+  .object({
+    failure: Failure,
+    /** Sandbox only, as for ReplayRequest. */
+    invariant: Invariant.optional(),
+  })
+  .strict();
 export type RepairSpecRequest = z.infer<typeof RepairSpecRequest>;
 export const RepairSpecResponse = RepairSpec;
 export type RepairSpecResponse = z.infer<typeof RepairSpecResponse>;

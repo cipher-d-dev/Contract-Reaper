@@ -13,15 +13,18 @@
     "packages/wallet-api",
     "packages/core",
     "packages/cli",
-    "packages/mcp"
+    "packages/mcp",
+    "apps/web"
   ],
   "scripts": {
     "build": "tsc -b packages/contracts packages/wallet-api packages/core packages/cli packages/mcp",
-    "typecheck": "tsc -b packages/contracts packages/wallet-api packages/core packages/cli packages/mcp && tsc -p tsconfig.scripts.json && tsc -p tsconfig.test.json",
+    "typecheck": "tsc -b packages/contracts packages/wallet-api packages/core packages/cli packages/mcp && tsc -p tsconfig.scripts.json && tsc -p tsconfig.test.json && tsc -p apps/web/tsconfig.json",
     "test": "npm run build && vitest run",
     "fixtures": "tsx scripts/build-fixtures.ts",
     "wallet": "npm run build && npm run start -w @contractreaper/wallet-api --",
-    "reaper": "node packages/cli/dist/bin.js"
+    "reaper": "node packages/cli/dist/bin.js",
+    "web": "npm run build && npm run dev -w @contractreaper/web",
+    "web:build": "npm run build && npm run build -w @contractreaper/web"
   },
   "devDependencies": {
     "@types/node": "22.10.1",
