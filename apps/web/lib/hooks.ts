@@ -65,6 +65,11 @@ export function usePlayer(total: number, ms: number, autoplay: boolean) {
     setFrame(1);
     setPlaying(true);
   }, [reduced, total]);
+  /** Stops playback and shows the whole race. */
+  const stop = useCallback(() => {
+    setPlaying(false);
+    setFrame(total);
+  }, [total]);
   const step = useCallback(
     (by: number) => {
       setPlaying(false);
@@ -73,7 +78,7 @@ export function usePlayer(total: number, ms: number, autoplay: boolean) {
     [total],
   );
 
-  return { frame, playing, play, step, reduced };
+  return { frame, playing, play, stop, step, reduced };
 }
 
 /** Copies text; `copied` is true for two seconds after. */

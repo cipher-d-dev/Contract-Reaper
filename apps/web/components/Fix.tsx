@@ -28,7 +28,8 @@ function BalanceCell({ c, max, last, hidden }: { c: RaceColumn; max: number; las
 function RaceGrid({ failure }: { failure: Failure }) {
   const { wallets } = useReaper();
   const columns = raceColumns(failure, wallets);
-  const { frame, playing, play, step } = usePlayer(columns.length, 800, true);
+  // Start with the whole race on screen; playing it is the reader's choice.
+  const { frame, playing, play, stop, step, reduced } = usePlayer(columns.length, 800, false);
   const actors = failure.steps.map((s) => s.actor);
   const max = Math.max(1, ...columns.map((c) => Math.abs(c.balance)));
   const walletId = failure.timeline[0]?.walletId ?? '';
@@ -57,8 +58,8 @@ function RaceGrid({ failure }: { failure: Failure }) {
         </div>
       </div>
       <div className="player">
-        <button type="button" className="btn btn--primary btn--sm" onClick={play} disabled={playing}>
-          {playing ? 'Playing…' : 'Play again'}
+        <button type="button" className="btn btn--primary btn--sm" onClick={playing ? stop : play} disabled={reduced} aria-pressed={playing}>
+          {playing ? 'Stop' : 'Play the race'}
         </button>
         <StepPill dir="prev" onClick={() => step(-1)} disabled={frame <= 1}>
           Previous
