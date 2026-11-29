@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { AnalyseResponse, ApiError, ProjectResponse, RepairSpecResponse, ReplayResponse, RunResponse, type Invariant } from '@contractreaper/contracts';
@@ -8,6 +8,17 @@ import { tempWorkspace } from '../../../packages/cli/test/helpers';
 const req = (body?: unknown, method = 'POST') =>
   new Request('http://test/api', { method, ...(body === undefined ? {} : { body: typeof body === 'string' ? body : JSON.stringify(body) }) });
 const get = () => new Request('http://test/api');
+
+/** Every file under `dir` with its contents, or null when `dir` doesn't exist. */
+function snapshot(dir: string): Record<string, string> | null {
+  if (!existsSync(dir)) return null;
+  const out: Record<string, string> = {};
+  for (const name of readdirSync(dir, { recursive: true, encoding: 'utf8' })) {
+    const path = join(dir, name);
+    if (statSync(path).isFile()) out[name] = readFileSync(path, 'utf8');
+  }
+  return out;
+}
 
 async function expectError(res: Response, status: number, code: string) {
   expect(res.status).toBe(status);
@@ -51,10 +62,12 @@ describe('sandbox mode', () => {
     const green = ReplayResponse.parse(await (await h.replay(req({ failure, target: 'sandbox:patched' }))).json());
     expect(green.status).toBe('held');
 
+    // The repo commits a .kiro/ folder, so "writes nothing" means it is unchanged.
+    const before = snapshot(join(process.cwd(), '.kiro'));
     const spec = RepairSpecResponse.parse(await (await h.repairSpecs(req({ failure }))).json());
     expect(spec.path).toBe('.kiro/specs/fix-inv_nonneg_withdraw/bugfix.md');
     expect(spec.markdown).toContain('openapi.yaml');
-    expect(existsSync(join(process.cwd(), '.kiro'))).toBe(false); // the sandbox writes nothing
+    expect(snapshot(join(process.cwd(), '.kiro'))).toEqual(before); // the sandbox writes nothing
   });
 
   it('holds everything on the patched variant', async () => {
