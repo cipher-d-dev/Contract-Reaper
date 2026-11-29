@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEF1EA}
+a{color:#12161C}a:hover{color:#B3261E}
+.cr-approve{transition:box-shadow .15s ease,transform .15s ease}.cr-approve:hover{box-shadow:0 8px 20px rgba(18,22,28,0.22);transform:translateY(-1px)}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: radial-gradient(900px 600px at 10% 0%, rgba(29,207,159,0.16), transparent 60%), radial-gradient(800px 700px at 95% 25%, rgba(31,78,121,0.14), transparent 60%), #EEF1EA; color: #12161C; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 15px; line-height: 22px">
+
+<aside style="flex: 1 1 232px; max-width: 232px; min-width: 0; background: #12161C; color: #C9D3DC; display: flex; flex-direction: column; padding: 20px 12px">
+<a href="LedgerOverview.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 0 8px 24px; text-decoration: none; color: #EEF1EA">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EEF1EA" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 21 L15 4"/><path d="M15 4 C19 5 21 8 21 11 C17 9 14 9 11 10"/></svg>
+<span style="font-weight: 700; font-size: 16px">ContractReaper</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+<a href="LedgerOverview.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 8px; background: #EEF1EA; color: #12161C; text-decoration: none; font-weight: 600"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="5" height="5"/><rect x="2" y="9" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/></svg>Overview</a>
+<a href="LedgerApprove.dc.html" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 8px; color: #C9D3DC; text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="12" height="12"/><path d="M5 8l2 2 4-4"/></svg><span style="flex: 1">1 Approve rules</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; border: 1px solid #8FA3B5; padding: 0 6px; line-height: 20px; border-radius: 6px">2 pending</span></a>
+<a href="LedgerRaceResults.dc.html" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 8px; color: #C9D3DC; text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h9M2 8h12M2 12h7"/></svg>2 Race</a>
+<a href="LedgerFix.dc.html" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 8px; color: #C9D3DC; text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2a4 4 0 00-3.6 5.7L2 12v2h2l4.3-4.4A4 4 0 1010 2z"/></svg>3 Fix</a>
+<div style="height: 1px; background: #3B4450; margin: 12px 0"></div>
+<a href="LedgerFix.dc.html" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 8px; color: #C9D3DC; text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h6l3 3v9H4z"/><path d="M10 2v3h3"/></svg>Bugfix spec</a>
+<a href="https://github.com/codewithemmax/Contract-Reaper" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 8px; color: #C9D3DC; text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3h5v11H2zM9 3h5v11H9z"/></svg>Docs</a>
+</nav>
+<div style="margin-top: auto; padding: 24px 12px 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 20px">
+<div>sample wallet API · buggy</div>
+<div>seed 1729</div>
+</div>
+</aside>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<header style="min-height: 64px; background: rgba(255,255,255,0.45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(18,22,28,0.1); padding: 8px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<div role="group" aria-label="Target API" style="display: flex; gap: 4px; padding: 4px; background: rgba(255,255,255,0.6); border: 1px solid rgba(18,22,28,0.1); border-radius: 12px">
+<button aria-pressed="true" style="height: 36px; padding: 0 16px; background: #12161C; color: #EEF1EA; border: 0; border-radius: 8px; font: 500 14px 'IBM Plex Sans', sans-serif; cursor: pointer">Buggy API</button>
+<button aria-pressed="false" style="height: 36px; padding: 0 16px; background: transparent; color: #12161C; border: 0; border-radius: 8px; font: 500 14px 'IBM Plex Sans', sans-serif; cursor: pointer">Fixed API</button>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<label style="display: flex; align-items: center; gap: 8px; height: 40px; width: 260px; padding: 0 12px; background: rgba(255,255,255,0.7); border: 1px solid rgba(18,22,28,0.12); border-radius: 10px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#49525E" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Search</span><input placeholder="Search rules, failures, seeds…" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 14px 'IBM Plex Sans', sans-serif; color: #12161C"></label>
+<a href="LedgerApprove.dc.html" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 44px; padding: 0 12px 0 18px; border: 1.5px solid #1DCF9F; border-radius: 999px; color: #0B7A5C; background: rgba(255,255,255,0.55); font: 500 15px 'Montserrat', 'IBM Plex Sans', sans-serif; text-decoration: none; white-space: nowrap">Approve rules<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1DCF9F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+</div>
+</header>
+
+<main style="padding: 24px 32px 32px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -0.015em; font-weight: 600">Overview</h1>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button style="height: 40px; padding: 0 12px; background: rgba(255,255,255,0.7); border: 1px solid rgba(18,22,28,0.12); border-radius: 10px; font: 500 14px 'IBM Plex Sans', sans-serif; cursor: pointer; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#49525E" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6h12M5 1.5v3M11 1.5v3"/></svg>Run · seed 1729 ▾</button>
+<button style="height: 40px; padding: 0 12px; background: rgba(255,255,255,0.7); border: 1px solid rgba(18,22,28,0.12); border-radius: 10px; font: 500 14px 'IBM Plex Sans', sans-serif; cursor: pointer">All endpoints ▾</button>
+<button style="height: 40px; padding: 0 12px; background: rgba(255,255,255,0.7); border: 1px solid rgba(18,22,28,0.12); border-radius: 10px; font: 500 14px 'IBM Plex Sans', sans-serif; cursor: pointer">Wallet w1 ▾</button>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<section style="flex: 3 1 520px; min-width: 0; padding: 28px; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); border-radius: 14px; box-shadow: 0 8px 24px rgba(18,22,28,0.06), inset 0 0 0 1px rgba(18,22,28,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px)">
+<p style="margin: 0 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 16px; letter-spacing: 0.08em; font-weight: 500; color: #B3261E">INCIDENT · SAMPLE WALLET API · SEED 1729</p>
+<h2 style="margin: 0 0 16px; font-size: 44px; line-height: 48px; letter-spacing: -0.02em; font-weight: 700">Two withdrawals.<br>One balance check.<br><span style="color: #B3261E">₦5,000 from nowhere.</span></h2>
+<p style="margin: 0 0 20px; color: #3B4450; max-width: 520px">ContractReaper raced two requests against a wallet API and caught it paying money it didn't have.</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<a href="LedgerApprove.dc.html" class="cr-approve" style="display: inline-flex; align-items: center; height: 44px; padding: 0 24px; background: #B3261E; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px; border-radius: 10px">Run it on the sample API</a>
+<button style="height: 44px; padding: 0 18px; background: rgba(255,255,255,0.7); border: 1px solid rgba(18,22,28,0.15); border-radius: 10px; color: #12161C; font: 500 14px 'IBM Plex Sans', sans-serif; cursor: pointer">Replay the race</button>
+</div>
+</section>
+
+<section aria-label="Balance during the race" style="flex: 2 1 380px; min-width: 0; padding: 20px 24px; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); border-radius: 14px; box-shadow: 0 8px 24px rgba(18,22,28,0.06), inset 0 0 0 1px rgba(18,22,28,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600">Balance during the race</h2>
+<span style="display: flex; align-items: center; gap: 12px; font-size: 12px; color: #49525E"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #12161C"></span>w1</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: #B3261E"></span>below zero</span></span>
+</div>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 16px; min-height: 260px">
+<div style="display: flex; flex-direction: column; align-items: center"><div style="height: 120px; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 2px solid #12161C"><span style="font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; margin-bottom: 4px">₦5,000</span><div style="width: 36px; height: 84px; border-radius: 8px 8px 0 0; background: #12161C"></div></div><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #49525E; margin-top: 96px">0</span></div>
+<div style="display: flex; flex-direction: column; align-items: center"><div style="height: 120px; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 2px solid #12161C"><span style="font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; margin-bottom: 4px">₦5,000</span><div style="width: 36px; height: 84px; border-radius: 8px 8px 0 0; background: #12161C"></div></div><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #49525E; margin-top: 96px">1</span></div>
+<div style="display: flex; flex-direction: column; align-items: center"><div style="height: 120px; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 2px solid #12161C"><span style="font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; margin-bottom: 4px">₦5,000</span><div style="width: 36px; height: 84px; border-radius: 8px 8px 0 0; background: #12161C"></div></div><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #49525E; margin-top: 96px">2</span></div>
+<div style="display: flex; flex-direction: column; align-items: center"><div style="height: 120px; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-bottom: 2px solid #12161C"><span style="font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 600; margin-bottom: 4px">₦0</span></div><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #49525E; margin-top: 96px">3</span></div>
+<div style="display: flex; flex-direction: column; align-items: center; background: rgba(246,225,220,0.6); border-radius: 10px"><div style="height: 120px; width: 100%; border-bottom: 2px solid #12161C"></div><div style="width: 36px; height: 84px; border-radius: 0 0 8px 8px; background: repeating-linear-gradient(45deg, #B3261E 0 6px, #D4574E 6px 12px)"></div><span style="font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: #B3261E; margin-top: 4px; font-variant-numeric: tabular-nums">−₦5,000</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #B3261E; margin-top: 2px">4</span></div>
+</div>
+<p style="margin: 8px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #49525E; text-align: center">STEP</p>
+</section>
+</div>
+
+<section aria-label="Key figures" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 20px; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); border-radius: 14px; box-shadow: 0 8px 24px rgba(18,22,28,0.06), inset 0 0 0 1px rgba(18,22,28,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px)">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: rgba(18,22,28,0.07); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#12161C" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h2"/></svg></span>
+<div><div style="font-size: 13px; line-height: 18px; color: #49525E">Opening balance</div><div style="font-family: 'Montserrat', sans-serif; font-size: 26px; line-height: 32px; font-weight: 700; margin: 4px 0; font-variant-numeric: tabular-nums">₦5,000.00</div><div style="font-size: 13px; line-height: 18px; color: #49525E">wallet w1 · Ada</div></div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 20px; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); border-radius: 14px; box-shadow: 0 8px 24px rgba(18,22,28,0.06), inset 0 0 0 1px rgba(18,22,28,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px)">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: rgba(18,22,28,0.07); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#12161C" stroke-width="1.6" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>
+<div><div style="font-size: 13px; line-height: 18px; color: #49525E">Paid out</div><div style="font-family: 'Montserrat', sans-serif; font-size: 26px; line-height: 32px; font-weight: 700; margin: 4px 0; font-variant-numeric: tabular-nums">₦10,000.00</div><div style="font-size: 13px; line-height: 18px; color: #49525E">2 withdrawals, both 200 OK</div></div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 20px; background: rgba(246,225,220,0.75); border: 1px solid rgba(179,38,30,0.45); border-radius: 14px; backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px)">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: rgba(179,38,30,0.12); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="1.8" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></span>
+<div><div style="font-size: 13px; line-height: 18px; color: #B3261E">Closing balance</div><div style="display: inline-block; font-family: 'Montserrat', sans-serif; font-size: 26px; line-height: 32px; font-weight: 700; margin: 4px 0; color: #B3261E; border-bottom: 3px double #B3261E; font-variant-numeric: tabular-nums">−₦5,000.00</div><div style="font-size: 13px; line-height: 18px; color: #B3261E">▼ ₦10,000.00 vs opening · should never go below zero</div></div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 20px; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); border-radius: 14px; box-shadow: 0 8px 24px rgba(18,22,28,0.06), inset 0 0 0 1px rgba(18,22,28,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px)">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: rgba(18,22,28,0.07); display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#12161C" stroke-width="1.6" aria-hidden="true"><path d="M4 12a8 8 0 1014-5.3M18 3v4h-4"/></svg></span>
+<div><div style="font-size: 13px; line-height: 18px; color: #49525E">Requests to reproduce</div><div style="font-family: 'Montserrat', sans-serif; font-size: 26px; line-height: 32px; font-weight: 700; margin: 4px 0">2</div><div style="font-size: 13px; line-height: 18px; color: #49525E">seed 1729 · case 2 of 100</div></div>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section aria-label="The race as a ledger" style="flex: 3 1 560px; min-width: 0; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(18,22,28,0.06), inset 0 0 0 1px rgba(18,22,28,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; flex-wrap: wrap">
+<h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600">The race · wallet w1</h2>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #49525E">POST /wallets/w1/withdraw × 2</span>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 600px; border-collapse: collapse; font-size: 14px; line-height: 20px">
+<thead><tr style="height: 40px; text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #49525E; background: rgba(18,22,28,0.03)">
+<th style="padding: 0 20px; border-bottom: 1px solid #C9D3DC; font-weight: 500; width: 40px">T</th>
+<th style="padding: 0 12px; border-bottom: 1px solid #C9D3DC; font-weight: 500">REQUEST A</th>
+<th style="padding: 0 12px; border-bottom: 1px solid #C9D3DC; font-weight: 500">REQUEST B</th>
+<th style="padding: 0 20px; border-bottom: 1px solid #C9D3DC; font-weight: 500; text-align: right">BALANCE</th>
+</tr></thead>
+<tbody>
+<tr style="height: 48px"><td style="padding: 0 20px; border-bottom: 1px solid #C9D3DC; font-family: 'IBM Plex Mono', monospace; color: #49525E">0</td><td style="padding: 0 12px; border-bottom: 1px solid #C9D3DC; color: #49525E">Open</td><td style="padding: 0 12px; border-bottom: 1px solid #C9D3DC; color: #49525E">Open</td><td style="padding: 0 20px; border-bottom: 1px solid #C9D3DC; text-align: right; font: 600 14px 'Montserrat', sans-serif; font-variant-numeric: tabular-nums">₦5,000.00</td></tr>
+<tr style="height: 48px"><td style="padding: 0 20px; border-bottom: 1px solid #C9D3DC; font-family: 'IBM Plex Mono', monospace; color: #49525E">1</td><td style="padding: 0 12px; border-bottom: 1px solid #C9D3DC">Reads ₦5,000. Check passes.</td><td style="padding: 0 12px; border-bottom: 1px solid #C9D3DC"></td><td style="padding: 0 20px; border-bottom: 1px solid #C9D3DC; text-align: right; font: 600 14px 'Montserrat', sans-serif; font-variant-numeric: tabular-nums">₦5,000.00</td></tr>
+<tr style="height: 48px"><td style="padding: 0 20px; border-bottom: 1px solid #C9D3DC; font-family: 'IBM Plex Mono', monospace; color: #49525E">2</td><td style="padding: 0 12px; border-bottom: 1px solid #C9D3DC; color: #49525E">Waits on fraudCheck…</td><td style="padding: 0 12px; border-bottom: 1px solid #C9D3DC">Reads ₦5,000. Check passes.</td><td style="padding: 0 20px; border-bottom: 1px solid #C9D3DC; text-align: right; font: 600 14px 'Montserrat', sans-serif; font-variant-numeric: tabular-nums">₦5,000.00</td></tr>
+<tr style="height: 48px"><td style="padding: 0 20px; border-bottom: 1px solid #C9D3DC; font-family: 'IBM Plex Mono', monospace; color: #49525E">3</td><td style="padding: 0 12px; border-bottom: 1px solid #C9D3DC; color: #49525E">Still waiting…</td><td style="padding: 0 12px; border-bottom: 1px solid #C9D3DC">fraudCheck done. Pays ₦5,000. <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px">200 · tx_0001</span></td><td style="padding: 0 20px; border-bottom: 1px solid #C9D3DC; text-align: right; font: 600 14px 'Montserrat', sans-serif; font-variant-numeric: tabular-nums">₦0.00</td></tr>
+<tr style="height: 48px; background: rgba(246,225,220,0.8); color: #B3261E"><td style="padding: 0 20px; border-bottom: 3px double #B3261E; font-family: 'IBM Plex Mono', monospace">4</td><td style="padding: 0 12px; border-bottom: 3px double #B3261E">fraudCheck done. Pays ₦5,000. <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px">200 · tx_0002</span></td><td style="padding: 0 12px; border-bottom: 3px double #B3261E"></td><td style="padding: 0 20px; border-bottom: 3px double #B3261E; text-align: right; font: 700 16px 'Montserrat', sans-serif; font-variant-numeric: tabular-nums">−₦5,000.00</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-label="Rules" style="flex: 2 1 340px; min-width: 0; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(18,22,28,0.06), inset 0 0 0 1px rgba(18,22,28,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px)">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #C9D3DC">
+<h2 style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 600">Rules</h2>
+<a href="LedgerRaceResults.dc.html" style="font-size: 13px; font-weight: 500; color: #0B7A5C; text-decoration: none">View results</a>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 20px">
+<li style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid #C9D3DC"><span>Balance never goes below zero</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; color: #B3261E; background: rgba(246,225,220,0.9); border: 1px solid rgba(179,38,30,0.45); padding: 1px 8px; border-radius: 6px; white-space: nowrap">✝ BROKEN</span></li>
+<li style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid #C9D3DC"><span>Transfers never create or destroy money</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; color: #B3261E; background: rgba(246,225,220,0.9); border: 1px solid rgba(179,38,30,0.45); padding: 1px 8px; border-radius: 6px; white-space: nowrap">✝ BROKEN</span></li>
+<li style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid #C9D3DC"><span>A retried deposit credits once</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; color: #B3261E; background: rgba(246,225,220,0.9); border: 1px solid rgba(179,38,30,0.45); padding: 1px 8px; border-radius: 6px; white-space: nowrap">✝ BROKEN</span></li>
+<li style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid #C9D3DC; color: #49525E"><span>Transfers never overdraw the sender</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; border: 1px solid #8FA3B5; padding: 1px 8px; border-radius: 6px">PENDING</span></li>
+<li style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; color: #49525E"><span>A retried withdrawal debits once</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; border: 1px solid #8FA3B5; padding: 1px 8px; border-radius: 6px">PENDING</span></li>
+</ul>
+</section>
+</div>
+
+<section aria-label="Command line" style="background: #12161C; color: #EEF1EA; padding: 16px 20px; border-radius: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 24px; overflow-x: auto">
+<div><span style="color: #8FA3B5">$</span> bun run reaper -- run --seed 1729</div>
+<div style="white-space: nowrap"><span style="color: #F2A89F">✝ violated</span>  Balance never goes below zero  <span style="color: #C9D3DC">case 2 · shrunk to 2 requests</span></div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
