@@ -9,7 +9,9 @@ services:
     plan: free
     region: frankfurt
     branch: main
-    buildCommand: npm ci && npm run web:build
+    # The root scripts run with bun (see .kiro/steering/tech.md). Render's
+    # Node image has no bun, so the build puts a pinned one on PATH.
+    buildCommand: npm ci && npx --yes -p bun@1.4.4 -c "bun run web:build"
     startCommand: npm run start -w @contractreaper/web
     healthCheckPath: /api/health
     envVars:
