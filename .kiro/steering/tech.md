@@ -5,9 +5,9 @@ inclusion: always
 # ContractReaper: tech and structure
 
 - TypeScript (strict), ES modules, Node 20 or newer. Works on Windows, macOS and Linux.
-- npm workspaces. Use npm only, not bun, pnpm or yarn. `package-lock.json` is the lockfile.
+- Workspaces, run with **bun** (`bun install`, `bun run …`). Don't use npm, pnpm or yarn.
 - Validation is Zod. Every type that crosses a package boundary lives in `packages/contracts` and is inferred from a schema.
-- Tests use vitest. `npm test` builds first, then runs every package's tests.
+- Tests use vitest. `bun run test` builds first, then runs every package's tests.
 - Money is integer **kobo** everywhere (`500000` = ₦5,000.00). Never use floats for money. Display it with `formatKobo`.
 
 ## Layout
@@ -26,13 +26,13 @@ inclusion: always
 ## Commands
 
 ```bash
-npm run build                 # compile every package (needed before the CLI or MCP server works)
-npm test                      # build + vitest
-npm run typecheck             # packages, scripts, tests and the web app
-npm run reaper -- analyse     # propose invariants from the OpenAPI file
-npm run reaper -- run --seed 1729
-npm run reaper -- replay <failureId>
-npm run reaper -- ci          # exit 1 on any violation
+bun run build                 # compile every package (needed before the CLI or MCP server works)
+bun run test                  # build + vitest
+bun run typecheck             # packages, scripts, tests and the web app
+bun run reaper -- analyse     # propose invariants from the OpenAPI file
+bun run reaper -- run --seed 1729
+bun run reaper -- replay <failureId>
+bun run reaper -- ci          # exit 1 on any violation
 ```
 
 Every run and replay loads the target's current source in a fresh child process, so a fix to a handler is picked up without rebuilding.

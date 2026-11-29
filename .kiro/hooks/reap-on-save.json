@@ -8,7 +8,7 @@
       "matcher": "packages[/\\\\]wallet-api[/\\\\]src[/\\\\].+\\.ts$",
       "action": {
         "type": "agent",
-        "prompt": "A Wallet API handler was just saved. Check it with ContractReaper:\n1. If an open bugfix spec under .kiro/specs/fix-*/ names a failure id, call the contractreaper `run_tests` tool with that `replayFailureId` first and report green or still failing.\n2. Call `run_tests` with mode \"scheduler\" and runs 50 to check every approved invariant.\n3. For each violated invariant, call `get_failure_report` with its failureId, then `create_repair_spec`, and give the developer one line per failure: the invariant, the epitaph and the spec path.\n4. If everything held, say so in one line: no violation was found in this run, which does not prove the code correct.\nDo not edit source files, and do not approve, reject or change invariants. If the tools say nothing is approved, tell the developer to run `npm run reaper -- approve`. If the MCP server is not running, tell them to run `npm run build`."
+        "prompt": "A Wallet API handler was just saved. Check it with ContractReaper:\n1. If an open bugfix spec under .kiro/specs/fix-*/ names a failure id, call the contractreaper `run_tests` tool with that `replayFailureId` first and report green or still failing.\n2. Call `run_tests` with mode \"scheduler\" and runs 50 to check every approved invariant.\n3. For each violated invariant, call `get_failure_report` with its failureId, then `create_repair_spec`, and give the developer one line per failure: the invariant, the epitaph and the spec path.\n4. If everything held, say so in one line: no violation was found in this run, which does not prove the code correct.\nDo not edit source files, and do not approve, reject or change invariants. If the tools say nothing is approved, tell the developer to run `bun run reaper -- approve`. If the MCP server is not running, tell them to run `bun run build`."
       },
       "enabled": true
     },
@@ -19,7 +19,7 @@
       "matcher": "packages[/\\\\]wallet-api[/\\\\]src[/\\\\].+\\.ts$",
       "action": {
         "type": "command",
-        "command": "npm run --silent reaper -- ci --mode scheduler --runs 50"
+        "command": "bun run --silent reaper -- ci --mode scheduler --runs 50"
       },
       "timeout": 150,
       "enabled": false
