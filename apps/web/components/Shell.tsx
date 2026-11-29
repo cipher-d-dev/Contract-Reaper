@@ -31,6 +31,16 @@ function useSteps() {
   };
 }
 
+/** The step number, or a tick once the step is done. Same width either way, so labels don't jump. */
+function StepMark({ n, done }: { n: number; done: boolean }) {
+  return (
+    <span className="stepmark">
+      {done ? '✓' : n}
+      {done && <span className="sr-only"> (done)</span>}
+    </span>
+  );
+}
+
 function Sidebar() {
   const path = usePathname();
   const fixHref = useFixHref();
@@ -48,31 +58,40 @@ function Sidebar() {
       <nav aria-label="Main" className="sidebar__nav">
         <Link href="/" className="navitem" aria-current={current('/')}>
           <Icon name="grid" />
-          Overview
+          <span className="navitem__label">Overview</span>
         </Link>
         <Link href="/approve" className="navitem" aria-current={current('/approve')}>
           <Icon name="check" />
           <span className="navitem__label">
-            {steps.approveDone && '✓ '}1 Approve rules
+            <StepMark n={1} done={steps.approveDone} /> Approve rules
           </span>
-          {steps.counted && <span className="navitem__badge">{steps.pending} pending</span>}
+          {steps.counted && (
+            <span className="navitem__badge" title={`${steps.pending} pending`}>
+              {steps.pending}
+              <span className="sr-only"> pending</span>
+            </span>
+          )}
         </Link>
         <Link href="/race" className="navitem" aria-current={current('/race')}>
           <Icon name="race" />
-          <span className="navitem__label">{steps.raceDone && '✓ '}2 Race</span>
+          <span className="navitem__label">
+            <StepMark n={2} done={steps.raceDone} /> Race
+          </span>
         </Link>
         <Link href={fixHref} className="navitem" aria-current={current('/fix')}>
           <Icon name="wrench" />
-          <span className="navitem__label">{steps.fixDone && '✓ '}3 Fix</span>
+          <span className="navitem__label">
+            <StepMark n={3} done={steps.fixDone} /> Fix
+          </span>
         </Link>
         <div className="sidebar__rule" role="separator" />
         <Link href={`${fixHref}#spec`} className="navitem">
           <Icon name="doc" />
-          Bugfix spec
+          <span className="navitem__label">Bugfix spec</span>
         </Link>
         <a href={REPO} className="navitem">
           <Icon name="book" />
-          Docs
+          <span className="navitem__label">Docs</span>
         </a>
       </nav>
       <div className="sidebar__foot">
@@ -92,9 +111,9 @@ function MobileBar() {
   const steps = useSteps();
   const items = [
     { href: '/', label: 'Overview', on: path === '/' },
-    { href: '/approve', label: `${steps.approveDone ? '✓ ' : ''}1 Approve`, on: path.startsWith('/approve') },
-    { href: '/race', label: `${steps.raceDone ? '✓ ' : ''}2 Race`, on: path.startsWith('/race') },
-    { href: fixHref, label: `${steps.fixDone ? '✓ ' : ''}3 Fix`, on: path.startsWith('/fix') },
+    { href: '/approve', label: `${steps.approveDone ? '✓' : '1'} Approve`, on: path.startsWith('/approve') },
+    { href: '/race', label: `${steps.raceDone ? '✓' : '2'} Race`, on: path.startsWith('/race') },
+    { href: fixHref, label: `${steps.fixDone ? '✓' : '3'} Fix`, on: path.startsWith('/fix') },
   ];
   return (
     <header className="mobilebar">

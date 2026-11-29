@@ -1,6 +1,6 @@
 'use client';
 import { useRouter } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Evidence, Invariant } from '@contractreaper/contracts';
 import { DEFAULT_CASES } from '@/lib/story';
 import { TopBar } from './Shell';
@@ -255,9 +255,11 @@ export function Approve() {
     });
   const allChecked = rows.length > 0 && rows.every((r) => checked.has(r.id));
   const checkedTerms = terms.filter((t) => checked.has(t.id));
+  const menu = useRef<HTMLDetailsElement>(null);
   const apply = (status: Invariant['status'], list: Invariant[]) => {
     list.forEach((t) => decide(t.id, { status }));
     setChecked(new Set());
+    if (menu.current) menu.current.open = false;
   };
   const strongPending = terms.filter((t) => t.status === 'candidate' && t.confidence === 'high');
 
@@ -279,7 +281,7 @@ export function Approve() {
         <div className="titlerow">
           <h1 className="h1">Approve rules</h1>
           <div className="titlerow__actions desktop-only">
-            <details className="menu">
+            <details className="menu" ref={menu}>
               <summary className="btn">Bulk actions ▾</summary>
               <div className="menu__list" role="group" aria-label="Bulk actions">
                 <button type="button" onClick={() => apply('approved', strongPending)} disabled={strongPending.length === 0}>

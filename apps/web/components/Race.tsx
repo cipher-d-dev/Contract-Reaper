@@ -368,8 +368,9 @@ function Results({ data }: { data: RunResponse }) {
 
           <section aria-label="Run log" className="terminal runlog">
             <div className="label">RUN LOG · SEED {run.seed}</div>
-            {sorted.map((r) => {
-              const name = shortName(termOf(r.invariantId), r.invariantId).padEnd(14);
+            {sorted.map((r, _, all) => {
+              const width = Math.max(...all.map((x) => shortName(termOf(x.invariantId), x.invariantId).length)) + 2;
+              const name = shortName(termOf(r.invariantId), r.invariantId).padEnd(width);
               if (r.status === 'violated' && r.failure) {
                 const n = r.failure.steps.length;
                 return (
