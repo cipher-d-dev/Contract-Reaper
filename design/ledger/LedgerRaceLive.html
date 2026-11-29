@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Race in flight</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Montserrat:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEF1EA}
+a{color:#12161C}a:hover{color:#B3261E}
+.cr-approve{transition:box-shadow .15s ease,transform .15s ease}.cr-approve:hover{box-shadow:0 8px 20px rgba(18,22,28,0.22);transform:translateY(-1px)}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: radial-gradient(900px 600px at 10% 0%, rgba(29,207,159,0.16), transparent 60%), radial-gradient(800px 700px at 95% 25%, rgba(31,78,121,0.14), transparent 60%), #EEF1EA; color: #12161C; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 15px; line-height: 22px">
+
+<aside style="flex: 1 1 232px; max-width: 232px; min-width: 0; background: #12161C; color: #C9D3DC; display: flex; flex-direction: column; padding: 20px 12px">
+<a href="LedgerOverview.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 0 8px 24px; text-decoration: none; color: #EEF1EA">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EEF1EA" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 21 L15 4"></path><path d="M15 4 C19 5 21 8 21 11 C17 9 14 9 11 10"></path></svg>
+<span style="font-weight: 700; font-size: 16px">ContractReaper</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+<a href="LedgerOverview.dc.html" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 8px; color: #C9D3DC; text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="5" height="5"></rect><rect x="9" y="2" width="5" height="5"></rect><rect x="2" y="9" width="5" height="5"></rect><rect x="9" y="9" width="5" height="5"></rect></svg>Overview</a>
+<a href="LedgerApprove.dc.html" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 8px; color: #C9D3DC; text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="12" height="12"></rect><path d="M5 8l2 2 4-4"></path></svg><span style="flex: 1">✓ 1 Approve rules</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; border: 1px solid #8FA3B5; padding: 0 6px; line-height: 20px; border-radius: 6px">0 pending</span></a>
+<a href="LedgerRaceLive.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 8px; background: #EEF1EA; color: #12161C; text-decoration: none; font-weight: 600"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4h9M2 8h12M2 12h7"></path></svg>2 Race</a>
+<a href="LedgerFix.dc.html" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 8px; color: #C9D3DC; text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2a4 4 0 00-3.6 5.7L2 12v2h2l4.3-4.4A4 4 0 1010 2z"></path></svg>3 Fix</a>
+<div style="height: 1px; background: #3B4450; margin: 12px 0"></div>
+<a href="LedgerFix.dc.html" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 8px; color: #C9D3DC; text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 2h6l3 3v9H4z"></path><path d="M10 2v3h3"></path></svg>Bugfix spec</a>
+<a href="https://github.com/codewithemmax/Contract-Reaper" style="display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 8px; color: #C9D3DC; text-decoration: none"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3h5v11H2zM9 3h5v11H9z"></path></svg>Docs</a>
+</nav>
+<div style="margin-top: auto; padding: 24px 12px 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 20px">
+<div>sample wallet API · buggy</div>
+<div>seed 1729</div>
+</div>
+</aside>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<header style="min-height: 64px; background: rgba(255,255,255,0.45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(18,22,28,0.1); padding: 8px 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<div role="group" aria-label="Target API" style="display: flex; gap: 4px; padding: 4px; background: rgba(255,255,255,0.6); border: 1px solid rgba(18,22,28,0.1); border-radius: 12px; opacity: 0.6">
+<button aria-pressed="true" disabled="" style="height: 36px; padding: 0 16px; background: #12161C; color: #EEF1EA; border: 0; border-radius: 8px; font: 500 14px 'IBM Plex Sans', sans-serif">Buggy API</button>
+<button aria-pressed="false" disabled="" style="height: 36px; padding: 0 16px; background: transparent; color: #12161C; border: 0; border-radius: 8px; font: 500 14px 'IBM Plex Sans', sans-serif">Fixed API</button>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<label style="display: flex; align-items: center; gap: 8px; height: 40px; width: 260px; padding: 0 12px; background: rgba(255,255,255,0.7); border: 1px solid rgba(18,22,28,0.12); border-radius: 10px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#49525E" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5L14 14"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Search</span><input placeholder="Search rules, failures, seeds…" style="flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 14px 'IBM Plex Sans', sans-serif; color: #12161C"></label>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #49525E; padding: 4px 8px; border: 1px solid rgba(18,22,28,0.12); border-radius: 6px">seed 1729</span>
+<button disabled="" style="height: 44px; padding: 0 24px; background: rgba(246,225,220,0.85); color: #B3261E; border: 1px solid rgba(179,38,30,0.45); font: 600 14px 'IBM Plex Sans', sans-serif; border-radius: 10px">Racing…</button>
+</div>
+</header>
+
+<main style="padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section style="flex: 999 1 560px; min-width: 0" aria-live="polite" aria-busy="true">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 20px">
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -0.015em; font-weight: 600">Racing 3 rules…</h1>
+<div style="text-align: right">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; font-weight: 500; color: #49525E">ELAPSED</div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 28px; line-height: 32px; font-weight: 600; font-variant-numeric: tabular-nums">00:00.6</div>
+</div>
+</div>
+<div style="background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(18,22,28,0.06), inset 0 0 0 1px rgba(18,22,28,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px)">
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr) 220px; align-items: center; height: 36px; padding: 0 20px; border-bottom: 1px solid #8FA3B5; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; font-weight: 500; color: #49525E"><span>STATUS</span><span>RULE</span><span>PROGRESS</span></div>
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr) 220px; align-items: center; gap: 0; min-height: 56px; padding: 0 20px; border-bottom: 1px solid #C9D3DC">
+<span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; border: 1px solid #8FA3B5; color: #49525E; padding: 1px 6px; border-radius: 6px">RACING</span></span>
+<span style="font-weight: 600">Balance never goes below zero</span>
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="display: block; height: 6px; border-radius: 999px; background: repeating-linear-gradient(90deg, #12161C 0 24px, #C9D3DC 24px 48px)"></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #49525E">racing 100 cases…</span></span>
+</div>
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr) 220px; align-items: center; min-height: 56px; padding: 0 20px; border-bottom: 1px solid #C9D3DC">
+<span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; border: 1px solid #8FA3B5; color: #49525E; padding: 1px 6px; border-radius: 6px">RACING</span></span>
+<span style="font-weight: 600">Transfers never create or destroy money</span>
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="display: block; height: 6px; border-radius: 999px; background: repeating-linear-gradient(90deg, #C9D3DC 0 24px, #12161C 24px 48px)"></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #49525E">racing 100 cases…</span></span>
+</div>
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr) 220px; align-items: center; min-height: 56px; padding: 0 20px">
+<span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; border: 1px solid #8FA3B5; color: #49525E; padding: 1px 6px; border-radius: 6px">RACING</span></span>
+<span style="font-weight: 600">A retried deposit credits once</span>
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="display: block; height: 6px; border-radius: 999px; background: repeating-linear-gradient(90deg, #12161C 0 12px, #C9D3DC 12px 36px)"></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #49525E">racing 100 cases…</span></span>
+</div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; line-height: 18px; color: #49525E">Each case sends the requests together and reorders every slow step. Results appear when all three finish.</p>
+</section>
+
+<section aria-label="Run log" style="flex: 1 1 320px; min-width: 0; background: #12161C; color: #EEF1EA; padding: 20px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 24px; min-height: 240px; border-radius: 12px">
+<div style="font-size: 12px; letter-spacing: 0.08em; font-weight: 500; color: #8FA3B5; margin-bottom: 8px">RUN LOG</div>
+<div>starting seed 1729</div>
+<div style="color: #8FA3B5">target sample wallet API · buggy</div>
+<div style="color: #8FA3B5">3 rules · 100 cases each</div>
+<div style="margin-top: 4px"><span style="display: inline-block; width: 8px; height: 16px; background: #EEF1EA; vertical-align: middle"></span></div>
+</section>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":760}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile approve</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EEF1EA}
+a{color:#12161C}a:hover{color:#B3261E}
+.cr-approve{transition:box-shadow .15s ease,transform .15s ease}.cr-approve:hover{box-shadow:0 8px 20px rgba(18,22,28,0.22);transform:translateY(-1px)}
+</style>
+</helmet>
+<div style="width: 390px; box-sizing: border-box; background: radial-gradient(900px 600px at 10% 0%, rgba(29,207,159,0.16), transparent 60%), radial-gradient(800px 700px at 95% 25%, rgba(31,78,121,0.14), transparent 60%), #EEF1EA; color: #12161C; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 15px; line-height: 22px">
+<header style="background: #12161C; color: #EEF1EA">
+<div style="height: 56px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between">
+<a href="LedgerMobileOverview.dc.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #EEF1EA"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EEF1EA" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 21 L15 4"/><path d="M15 4 C19 5 21 8 21 11 C17 9 14 9 11 10"/></svg><span style="font-weight: 700; font-size: 16px">ContractReaper</span></a>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #C9D3DC">seed 1729</span>
+</div>
+<nav aria-label="Steps" style="display: flex; gap: 4px; padding: 0 16px 12px; overflow-x: auto; white-space: nowrap; font-size: 14px">
+<a href="LedgerMobileOverview.dc.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #3B4450; color: #C9D3DC; text-decoration: none">Overview</a>
+<a href="LedgerMobileApprove.dc.html" aria-current="page" style="display: inline-flex; align-items: center; height: 44px; padding: 0 14px; border-radius: 999px; background: #EEF1EA; color: #12161C; text-decoration: none; font-weight: 600">1 Approve · 2 pending</a>
+<a href="LedgerMobileFix.dc.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #3B4450; color: #C9D3DC; text-decoration: none">2 Race</a>
+<a href="LedgerMobileFix.dc.html" style="display: inline-flex; align-items: center; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #3B4450; color: #C9D3DC; text-decoration: none">3 Fix</a>
+</nav>
+</header>
+
+<main style="padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -0.015em; font-weight: 600">Approve rules</h1>
+<div role="tablist" aria-label="Filter by status" style="display: flex; overflow-x: auto; white-space: nowrap; border-bottom: 1px solid #8FA3B5">
+<button role="tab" aria-selected="false" style="height: 44px; padding: 0 12px; background: transparent; border: 0; color: #49525E; font: 500 14px 'IBM Plex Sans', sans-serif; border-radius: 10px">Pending (2)</button>
+<button role="tab" aria-selected="false" style="height: 44px; padding: 0 12px; background: transparent; border: 0; color: #49525E; font: 500 14px 'IBM Plex Sans', sans-serif; border-radius: 10px">Approved (3)</button>
+<button role="tab" aria-selected="false" style="height: 44px; padding: 0 12px; background: transparent; border: 0; color: #49525E; font: 500 14px 'IBM Plex Sans', sans-serif; border-radius: 10px">Rejected (0)</button>
+<button role="tab" aria-selected="true" style="height: 44px; padding: 0 12px; background: transparent; border: 0; border-bottom: 2px solid #12161C; color: #12161C; font: 600 14px 'IBM Plex Sans', sans-serif; border-radius: 10px">All (5)</button>
+</div>
+
+<ul style="list-style: none; margin: 0; padding: 0; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(18,22,28,0.06), inset 0 0 0 1px rgba(18,22,28,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px)">
+<li style="padding: 14px 16px; border-bottom: 1px solid #C9D3DC; background: #FFFFFF">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: flex-start"><span style="font-weight: 600">Balance never goes below zero</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; background: #12161C; color: #EEF1EA; padding: 1px 6px; white-space: nowrap; border-radius: 6px">✓ APPROVED</span></div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 18px; color: #49525E; margin-top: 4px">POST /wallets/{id}/withdraw · STRONG · 2 at once</div>
+</li>
+<li style="padding: 14px 16px; border-bottom: 1px solid #C9D3DC">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: flex-start"><span style="font-weight: 600">A retried deposit credits once</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; background: #12161C; color: #EEF1EA; padding: 1px 6px; white-space: nowrap; border-radius: 6px">✓ APPROVED</span></div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 18px; color: #49525E; margin-top: 4px">POST /wallets/{id}/deposit · STRONG · 2 copies</div>
+</li>
+<li style="padding: 14px 16px; border-bottom: 1px solid #C9D3DC">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: flex-start"><span style="font-weight: 600">Transfers never create or destroy money</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; background: #12161C; color: #EEF1EA; padding: 1px 6px; white-space: nowrap; border-radius: 6px">✓ APPROVED</span></div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 18px; color: #49525E; margin-top: 4px">POST /transfers · STRONG</div>
+</li>
+<li style="padding: 14px 16px; border-bottom: 1px solid #C9D3DC">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: flex-start"><span style="font-weight: 600">Transfers never overdraw the sender</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; border: 1px solid #8FA3B5; color: #49525E; padding: 0 6px; border-radius: 6px">PENDING</span></div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 18px; color: #49525E; margin-top: 4px">POST /transfers · SOME · 2 at once</div>
+</li>
+<li style="padding: 14px 16px">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: flex-start"><span style="font-weight: 600">A retried withdrawal debits once</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; border: 1px solid #8FA3B5; color: #49525E; padding: 0 6px; border-radius: 6px">PENDING</span></div>
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 18px; color: #49525E; margin-top: 4px">POST /wallets/{id}/withdraw · SOME · 2 copies</div>
+</li>
+</ul>
+
+<section aria-label="Rule detail" style="background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.85); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 24px rgba(18,22,28,0.06), inset 0 0 0 1px rgba(18,22,28,0.06); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px)">
+<div style="padding: 16px; border-bottom: 1px solid #12161C">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; background: #12161C; color: #EEF1EA; padding: 1px 6px; border-radius: 6px">✓ APPROVED</span>
+<h2 style="margin: 8px 0 4px; font-size: 18px; line-height: 24px; font-weight: 600">Balance never goes below zero</h2>
+<p style="margin: 0; font-size: 14px; line-height: 20px; color: #3B4450">Two withdrawals at the same time must not spend money the wallet does not have.</p>
+</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; font-weight: 500; color: #49525E">EVIDENCE</div>
+<figure style="margin: 0; border: 1px solid #C9D3DC; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<figcaption style="padding: 6px 12px; border-bottom: 1px solid #C9D3DC; font-family: 'IBM Plex Mono', monospace; font-size: 12px; display: flex; justify-content: space-between"><span>openapi.yaml</span><span style="color: #49525E">137–140</span></figcaption>
+<pre style="margin: 0; padding: 8px 0; font: 12px/20px 'IBM Plex Mono', monospace; overflow-x: auto"><span style="color: #49525E"> 137 </span>balance:
+<span style="color: #49525E"> 138 </span>  type: integer
+<span style="color: #49525E"> 139 </span>  description: Balance in kobo
+<span style="display: block; background: #F6E1DC"><span style="color: #B3261E"> 140 </span>  minimum: 0</span></pre>
+</figure>
+<figure style="margin: 0; border: 1px solid #C9D3DC; background: #FFFFFF; border-radius: 10px; overflow: hidden">
+<figcaption style="padding: 6px 12px; border-bottom: 1px solid #C9D3DC; font-family: 'IBM Plex Mono', monospace; font-size: 12px; display: flex; justify-content: space-between"><span>withdraw.ts</span><span style="color: #49525E">12–14</span></figcaption>
+<pre style="margin: 0; padding: 8px 0; font: 12px/20px 'IBM Plex Mono', monospace; overflow-x: auto"><span style="display: block; background: #F6E1DC"><span style="color: #B3261E"> 12 </span>if (wallet.balance &lt; amount) …</span><span style="color: #49525E"> 13 </span>await deps.fraudCheck(…);
+<span style="color: #49525E"> 14 </span>UPDATE … balance = balance - ?</pre>
+</figure>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #3B4450">The check and the payment are separated by an await, so two requests can both pass the check.</p>
+<div style="display: flex; gap: 8px; align-items: center">
+<button class="cr-approve" aria-pressed="true" style="flex: 1; height: 48px; padding: 0 28px; background: #12161C; color: #EEF1EA; border: 0; font: 600 15px 'IBM Plex Sans', sans-serif; border-radius: 10px">✓ Approved</button>
+<button style="height: 44px; padding: 0 12px; background: transparent; border: 0; text-decoration: underline; color: #49525E; font: 500 15px 'IBM Plex Sans', sans-serif; border-radius: 10px">Reject</button>
+</div>
+</div>
+<div style="padding: 16px; border-top: 1px solid #C9D3DC; display: flex; flex-direction: column; gap: 8px">
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px"><input type="radio" name="tm" checked style="width: 18px; height: 18px; margin: 0; accent-color: #12161C">Buggy wallet API</label>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px"><input type="radio" name="tm" style="width: 18px; height: 18px; margin: 0; accent-color: #12161C">Fixed wallet API</label>
+<label style="display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px"><input type="checkbox" style="width: 18px; height: 18px; margin: 0; accent-color: #12161C">Burst requests</label>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: #49525E">100 cases each. Your approvals stay in this browser. The Kiro agent can't approve rules.</p>
+</div>
+</section>
+
+<a href="LedgerMobileFix.dc.html" style="display: flex; align-items: center; justify-content: center; height: 48px; background: #B3261E; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; border-radius: 10px">Race 3 rules</a>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1440}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

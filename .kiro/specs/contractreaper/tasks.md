@@ -1,0 +1,36 @@
+# Tasks: ContractReaper
+
+- [x] 1. Shared contracts
+  - [x] 1.1 Zod schemas for money, evidence, the invariant DSL, runs, failures, reports and API bodies (_Req 1.2, 1.4_)
+  - [x] 1.2 Fixtures from real engine output so the UI can be built first (_Req 8.1_)
+- [x] 2. Sample Wallet API with three planted bugs
+  - [x] 2.1 Express + SQLite service, vulnerable and patched variants (_Req 3_)
+  - [x] 2.2 `TargetConfig` adapter that injects async steps, clock and ids (_Req 3.3_)
+  - [x] 2.3 Hand-driven tests reproducing each bug and proving each fix
+- [x] 3. Engine
+  - [x] 3.1 Family plans: non-negative balance, idempotency, transfer conservation (_Req 3.1_)
+  - [x] 3.2 Scheduler layer with in-process injection; replay every failure before reporting it (_Req 3.2, 3.3_)
+  - [x] 3.3 Burst layer on `127.0.0.1` as a realism figure (_Req 3.4_)
+  - [x] 3.4 Shrinking toward readable repros (_Req 3.2_)
+  - [x] 3.5 Child-process isolation with a 2-minute limit (_Req 3.5, 6.1_)
+  - [x] 3.6 Reaper Report rendering (_Req 4_)
+  - [x] 3.7 Bugfix spec rendering, writing only under `.kiro/specs/` (_Req 5_)
+- [ ] 4. Analysis
+  - [x] 4.1 OpenAPI evidence with file and line, and candidate proposals (_Req 1.1–1.3_)
+  - [x] 4.2 Keep approvals across re-analysis (_Req 1.5_)
+  - [ ] 4.3 Source-code evidence from handler bodies (check-then-await-then-write patterns)
+- [x] 5. CLI: init, analyse, list, approve, reject, run, replay, repair, report, ci (_Req 2, 6.3_)
+- [x] 6. MCP server with five tools and structured errors (_Req 7.1, 7.2_)
+- [x] 7. Dashboard
+  - [x] 7.1 `/api/*` routes in sandbox and local modes (_Req 8.2_)
+  - [x] 7.2 Scroll-told page: prologue, contract, terms, trial, autopsy, epilogue (_Req 8.1, 8.3_)
+- [x] 8. Kiro integration
+  - [x] 8.1 `.kiro/settings/mcp.json` (_Req 7.3_)
+  - [x] 8.2 Steering: product, tech, repair loop (_Req 7.3_)
+  - [x] 8.3 `reap-on-save` hook (_Req 7.3_)
+  - [x] 8.4 `reaper` agent (_Req 7.3_)
+  - [x] 8.5 Example generated bugfix spec: `.kiro/specs/fix-inv_nonneg_withdraw/bugfix.md` (_Req 5_)
+- [ ] 9. CI
+  - [ ] 9.1 GitHub Actions: typecheck, test, `reaper ci` green on patched and red on vulnerable
+- [ ] 10. Beyond the sample
+  - [ ] 10.1 Request shapes for targets other than the bundled Wallet API
