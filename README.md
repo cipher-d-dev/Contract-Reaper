@@ -6,6 +6,8 @@ ContractReaper reads a TypeScript/Express money API (its OpenAPI file and handle
 
 Built for Kiroween 2026 (Frankenstein category).
 
+**Try it: https://contractreaper.onrender.com** (the free host sleeps when idle, so the first visit can take up to a minute).
+
 ## Status
 
 Early. This is what exists today:
