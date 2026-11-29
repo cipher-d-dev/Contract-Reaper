@@ -59,6 +59,16 @@ Other scripts:
 | `npm run wallet -- --variant vulnerable` | Runs the sample Wallet API on `http://127.0.0.1:3000` |
 | `npm run web` | Runs the dashboard and its API on `http://localhost:3000` |
 
+## Deploy
+
+The repo has a [Render](https://render.com) Blueprint, `render.yaml`: one free web service that builds the packages and the dashboard, then runs it in sandbox mode.
+
+1. Sign in to Render with GitHub.
+2. Choose **New > Blueprint** and pick this repository. Render reads `render.yaml` and creates the `contractreaper` service.
+3. Wait for the first build (a few minutes), then open the `onrender.com` URL it shows.
+
+Every push to `main` redeploys. The free plan sleeps after 15 minutes without visitors; the first request after that takes up to a minute, and the page says so while it wakes.
+
 ## Repo layout
 
 ```text

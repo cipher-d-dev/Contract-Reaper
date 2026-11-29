@@ -1,0 +1,21 @@
+# Render Blueprint: render.com > New > Blueprint > pick this repo.
+# One free web service running the dashboard in sandbox mode (the bundled
+# Wallet API, no stored state). It sleeps after 15 minutes idle; the page
+# shows a "Waking the server" notice while it starts.
+services:
+  - type: web
+    name: contractreaper
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: npm ci && npm run web:build
+    startCommand: npm run start -w @contractreaper/web
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: REAPER_MODE
+        value: sandbox
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
